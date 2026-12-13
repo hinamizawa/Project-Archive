@@ -1,0 +1,1189 @@
+\documentclass[11pt,leqno,oneside,letterpaper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{eulervm}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{orcidlink}
+
+\setlist{leftmargin=*,itemsep=3pt,topsep=5pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\Nm}{\operatorname N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\gp}[1]{\langle#1\rangle}
+
+\title[Weighted units and doubly twisted Thue equations]{Weighted unit equations and\\ doubly twisted Thue equations}
+\author[J.~Lu]{Junyu Lu\,\orcidlink{0009-0001-4973-3198}}
+\address{Department of Mathematics, Yang-En University, Quanzhou, Fujian, China, 362014}
+\email{jy.lu@outlook.com}
+\date{}
+\subjclass[2020]{11D41, 11R16, 11R27}
+\keywords{doubly twisted Thue equation, simplest cubic field, weighted unit equation, cyclic cubic field, cubic order}
+\hypersetup{pdftitle={Weighted unit equations and doubly twisted Thue equations},pdfauthor={Junyu Lu},pdfsubject={Bounds for doubly twisted Thue inequalities and the classification of solutions of |N(x-yα)| = 1}}
+\begin{document}
+\begin{abstract}
+    For an integer $h\ge0$, let $\lambda,\mu$ be distinct roots of $X^3-(h-1)X^2-(h+2)X-1$, commonly known as the Shanks cubic polynomial. We study the doubly twisted Thue inequality $0<|\Nm_{\Q(\lambda)/\Q}(x-y\alpha)|\le M$ in integers $x,y$, where $M\ge1$ and $\alpha=\lambda^p\mu^q$ with $(p,q)\in\Z^2\setminus\{(0,0)\}$. Set $a=\min\{|x|,|y|\}$, $s=\max\{|x|,|y|\}$ and $r=\min\{a,s-a\}$. For primitive solutions with $s\ge2$, the conjecture of Levesque and Waldschmidt predicts the bound $\log(2+h)+|p|+|q|+\log(2+s)\leq C(1+\log M)$ with an absolute constant $C$. For each fixed $A>0$, we prove the bound when $1\le r\le M^A$, with $C$ depending only on $A$. If the order $\Z[\alpha]$ is stable under conjugation, an absolute constant suffices for all $r\ge1$. For $M=1$, we take $0<x<|y|$ and count conjugate twists once for fixed $h,x,y$. Hilgart, Premstaller and Ziegler proved that the list of Levesque and Waldschmidt is complete for powers of a single root. We extend this list from $27$ to $55$ classes by determining all $47$ classes with $r\le3$ and all $34$ with $\Z[\alpha]$ stable under conjugation. The $28$ additional classes require two exponents. For $r\le3$ we use the weighted unit equation $au+sv=1$ in nonrational units of cyclic cubic fields. If $1<a<s$ and either $a$ or the gap $s-a$ is fixed, a finite search produces one ordered pair $(u,v)$ from each simultaneous $\Q$-isomorphism class over all such fields.
+\end{abstract}
+\maketitle
+
+\vspace{-1.75\baselineskip}
+\tableofcontents
+\vspace{-2.25\baselineskip}
+
+\section{Introduction}\label{sec:intro}
+
+For $m\in\Z$, write
+\begin{equation}\label{eq:shanks-form}
+    F_m(X,Y)=X^3-mX^2Y-(m+3)XY^2-Y^3.
+\end{equation}
+For $h\in\Z$, $F_{h-1}(X,1)$ is commonly known as the Shanks cubic polynomial with parameter $h-1$. Write $\lambda$ for its unique positive root. The other roots are $\mu=-1-\lambda^{-1}$ and $(\lambda\mu)^{-1}=-1/(1+\lambda)$. Indeed, $K=\Q(\lambda)$ is a cyclic cubic field; see \cite{Shanks1974} for details. Write $\OK$ for its ring of integers and $A_h=\Z[\lambda]$ for the equation order. And we use $\Nm$ and $\Tr$ for the norm and trace to $\Q$ from the cubic field under consideration.
+
+For integers $p,q$, not both zero, we call the unit $\alpha=\lambda^p\mu^q$ a \emph{twist}. We consider the doubly twisted Thue inequality
+\begin{equation}\label{eq:inequality}
+    0<|\Nm(x-y\alpha)|\leq M,
+\end{equation}
+where $x,y\in\Z$ and $M\ge1$ is real. Set
+\[
+    a=\min\{|x|,|y|\},\qquad s=\max\{|x|,|y|\},\qquad r=\min\{a,s-a\}.
+\]
+
+Levesque and Waldschmidt use the roots $\lambda$ and $(\lambda\mu)^{-1}$, so their exponents are $p-q$ and $-q$. We state their conjecture in our notation, using natural logarithms and writing $\log(2+|z|)$ in place of $\log|z|$ to allow $z=0$.
+
+\begin{conjecture}[Levesque and Waldschmidt~{\cite[Conjecture~1.1]{levesquewaldschmidt2015}}]
+    There is an absolute constant $C>0$ such that, for every $h\in\Z$, every twist $\alpha=\lambda^p\mu^q$ and every positive integer $M$, each solution of~\eqref{eq:inequality} with $s\ge2$ satisfies
+    \begin{equation}\label{eq:lw}
+        \max\{\log(2+|h|),|p-q|,|q|,\log(2+|x|),\log(2+|y|)\}\le C(1+\log M).
+    \end{equation}
+\end{conjecture}
+
+Take $\alpha=\lambda$ and $(x,y)=(2,-2)$. Since $\Nm(2+2\lambda)=-8F_{h-1}(-1,1)=-8$, we may take $M=8$ for arbitrarily large $h$, contrary to~\eqref{eq:lw}.
+
+We call $(x,y)$ \emph{primitive} if $\gcd(x,y)=1$. Every primitive pair with $s\ge2$ has two nonzero coordinates of distinct absolute values, so $r\ge1$.
+
+In our results, we take $h\ge0$, as explained in Section~\ref{sec:bounds}. We say that an order $B$ in $K$ is \emph{stable under conjugation} if $\tau(B)=B$ for every $\tau\in\operatorname{Gal}(K/\Q)$.
+
+\begin{theorem}\label{thm:partial}
+    Suppose that~\eqref{eq:inequality} holds with $h\ge0$ and $r\ge1$.
+    \begin{enumerate}[label=\textup{(\roman*)}]
+        \item For each fixed $A>0$, if $r\le M^A$, then~\eqref{eq:lw} holds with a constant depending only on $A$.
+        \item If $\Z[\alpha]$ is stable under conjugation, then~\eqref{eq:lw} holds with an absolute constant.
+    \end{enumerate}
+\end{theorem}
+
+When $M=1$, every solution of~\eqref{eq:inequality} is primitive, since $\gcd(x,y)^3$ divides $\Nm(x-y\alpha)$. If~\eqref{eq:lw} holds with an absolute constant for every primitive solution of~\eqref{eq:inequality} with $s\ge2$, then only finitely many tuples $(h,p,q,x,y)$ satisfy
+\begin{equation}\label{eq:twisted}
+    \abs{\Nm(x-y\alpha)}=1,\qquad (p,q)\ne(0,0),\qquad s\ge2.
+\end{equation}
+We determine all solutions of~\eqref{eq:twisted} with $r\le3$ and all those for which $\Z[\alpha]$ is stable under conjugation.
+
+Each solution of~\eqref{eq:twisted} has a unique \emph{normalized} representative with $0<x<|y|$ under simultaneous negation of $x,y$ and the substitution $(x,y,\alpha)\mapsto(y,x,\alpha^{-1})$. For fixed $h,x,y$, we identify conjugate twists. We count distinct values of $h$ separately, even when they give the same field.
+
+For powers of a single root of $F_{h-1}(X,1)$, Levesque and Waldschmidt~\cite[\S15]{levesquewaldschmidt2015} asked whether their list of solutions was complete. Thomas~\cite[Theorem~2]{thomas1990} and Mignotte~\cite{mignotte1993} had solved~\eqref{eq:twisted} for exponent $1$. Hilgart, Premstaller and Ziegler~\cite[Theorem~1.1]{hilgartpremstallerziegler} completed the classification by treating the higher powers.
+
+In Section~\ref{sec:twists}, we extend the list of Levesque and Waldschmidt from $27$ to $55$ normalized classes. In each of the $28$ additional classes, the twist is not a power of any one of the three roots. The classification remains open when $r>3$ and $\Z[\alpha]$ is not stable under conjugation.
+
+To classify the solutions with $r\le3$, we first eliminate the exponents. Each normalized solution of~\eqref{eq:twisted} gives a pair of nonrational units $u,v$ satisfying
+\begin{equation}\label{eq:weighted}
+    au+sv=1,
+\end{equation}
+where $a=x$ and $s=|y|$. Evertse and Gy\H{o}ry~\cite{evertsegyory1988} call~\eqref{eq:weighted} a \emph{weighted unit equation}. In earlier work~\cite[Theorem~6 and Corollary~11.1]{evertsegyory1985}, they used unit equations to bound the number of integral solutions of a Thue equation and the number of inequivalent power integral bases of a number field.
+
+% By Proposition~\ref{prop:twist-order}, a pair $(u,v)$ with $1\le a<s$ comes from a normalized solution of~\eqref{eq:twisted} at $h$ precisely when $\Z[u,v]$ embeds in $A_h$.
+
+We now allow $K$ to be any cyclic cubic field. For positive integer weights $a,s$, a \emph{weighted pair} over $K$ is an ordered pair $(u,v)$ of nonrational units of $K$ satisfying~\eqref{eq:weighted}.
+
+For fixed weights $a,s$, we call two such pairs $(u,v)$ over $K$ and $(u',v')$ over $K'$ \emph{simultaneously $\Q$-isomorphic} if there is a field isomorphism $\varphi:K\to K'$ fixing $\Q$ pointwise such that $\varphi(u)=u'$ and $\varphi(v)=v'$.
+
+Suppose that $1<a<s$ and fix either $a$ or the gap $s-a$. As $K$ varies over all cyclic cubic fields, a finite search gives one representative of each simultaneous $\Q$-isomorphism class of weighted pairs. For consecutive weights, we obtain the following classification.
+
+\begin{theorem}\label{thm:consecutive}
+    Consider the equation
+    \[
+        au+(a+1)v=1,
+    \]
+    where $a\ge2$ is an integer and $u,v$ are nonrational units in a cyclic cubic field $K$. As $a$ and $K$ vary, there are exactly seven simultaneous $\Q$-isomorphism classes. Four occur for $a=2$, two for $a=4$, and one for $a=13$.
+\end{theorem}
+
+Table~\ref{tab:consecutive} gives representatives of the seven weighted classes.
+
+\subsection{Organization of the article}
+In Sections~\ref{sec:bounds} and~\ref{sec:invariant-bounds}, we prove Theorem~\ref{thm:partial} by bounding the coordinates and exponents. Section~\ref{sec:correspondence} relates~\eqref{eq:twisted} to weighted pairs. For fixed weights $a,s>1$ and fixed values of $\Nm(u)$ and $\Nm(v)$, Section~\ref{sec:fixedgap} reduces the search to one integer. We prove Theorem~\ref{thm:consecutive} in Section~\ref{sec:consecutive}. In Section~\ref{sec:twists}, we use weighted pairs for the first classification and the results of Section~\ref{sec:invariant-bounds} for the second.
+
+\section{Bounds for doubly twisted Thue inequalities}\label{sec:bounds}
+We return to the field $K=\Q(\lambda)$, reduce to $h\ge0$ and record two properties of the twists. We write $\disc$ for the discriminant.
+
+To reduce to $h\ge0$, use the identity
+\[
+    F_{-h-2}(-X-1,1)=-F_{h-1}(X,1).
+\]
+At parameter $-h-1$ the positive root is $\lambda'=-1-\mu=\lambda^{-1}$. Thus $\mu'=-1-(\lambda')^{-1}=\lambda\mu$, and $(\lambda')^{q-p}(\mu')^q=\alpha$. The substitution $(h,p,q)\mapsto(-h-1,q-p,q)$ is an involution. In~\eqref{eq:lw} the two exponent terms become $|p|,|q|$. Since $|p|\le |p-q|+|q|$ and $2+|-h-1|\le 2(2+|h|)$, the two bounds differ by at most an absolute factor. We henceforth take $h\ge0$.
+
+Both $\lambda$ and $\mu$ satisfy the monic polynomial $F_{h-1}(X,1)$ with constant term $-1$, so the inverse of each lies in the order it generates. Since $\mu=-1-\lambda^{-1}$ belongs to $A_h$, both are units of $A_h$. Thus $A_h$ contains the third root $(\lambda\mu)^{-1}$ and every twist $\alpha$. For nonrational $\alpha$, write $j=\sqrt{\disc(\Z[\alpha])}$. We have $\disc(A_h)=\disc(F_{h-1}(X,1))=(h^2+h+7)^2$. The discriminant-index formula for $\Z[\alpha]\subseteq A_h$ gives
+\begin{equation}\label{eq:twist-index}
+    j=(h^2+h+7)[A_h:\Z[\alpha]].
+\end{equation}
+We will use~\eqref{eq:twist-index} to restrict $h$ once the polynomial of $\alpha$ is known.
+
+Let $\sigma$ be the automorphism of $K$ with $\sigma(\lambda)=\mu$. For a unit $w$ of $K$, write $\ell(w)=(\log|w|,\log|\sigma w|,\log|\sigma^2 w|)$. Note that the coordinates sum to zero. We give the plane $t_1+t_2+t_3=0$ in $\mathbb R^3$ its Euclidean norm $\|\cdot\|$. On this plane, cyclic permutation acts by rotation through $\frac{2\pi}{3}$. Since $\ell(\mu)$ is a cyclic permutation of $\ell(\lambda)$, we obtain
+\begin{equation}\label{eq:log-plane}
+    \|\ell(\alpha)\|^2=(p^2-pq+q^2)\|\ell(\lambda)\|^2.
+\end{equation}
+The positive root $\lambda$ exceeds $\max\{1,h\}$, since $F_{h-1}(X,1)$ takes the value $-2h-1$ at both $1$ and $h$. Thus $\ell(\lambda)\ne0$, and~\eqref{eq:log-plane} gives multiplicative independence. In particular, $\alpha$ is nonrational for $(p,q)\ne(0,0)$. On the exponents, $\sigma$ acts by $(p,q)\mapsto(-q,p-q)$. The powers of individual roots therefore correspond to the three lines $p=0$, $q=0$, $p=q$.
+
+We first ask what the coordinates and the signed norm tell us about the two traces of a unit. Bounds for these traces will give bounds for the conjugates of a twist and hence for its exponents by~\eqref{eq:log-plane}. The trace calculation and the subsequent coordinate bound apply to any nonrational unit $\eta$ of norm one in a cyclic cubic field. Write $T=\Tr(\eta)$ and $S=\Tr(\eta^{-1})$. Its minimal polynomial is $X^3-TX^2+SX-1$. For integers $x,y$, we have
+\begin{equation}\label{eq:norm-traces}
+    n=\Nm(x-y\eta)=x^3-x^2yT+xy^2S-y^3.
+\end{equation}
+Fix nonzero integers $x,y$ and an integer $n$. Equation~\eqref{eq:norm-traces} defines a line in the $(T,S)$-plane. The polynomial $X^3-TX^2+SX-1$ has discriminant
+\begin{equation}\label{eq:trace-discriminant}
+    \Delta=T^2S^2-4(T^3+S^3)+18TS-27.
+\end{equation}
+For the conjugates $\eta_1,\eta_2,\eta_3$ of $\eta$ in cyclic order, the product $(\eta_1-\eta_2)(\eta_2-\eta_3)(\eta_3-\eta_1)$ is fixed by the Galois group. It is therefore a rational algebraic integer, and its square is $\Delta$. For the unit $\eta$ we therefore know that $\Delta$ is an integer square. The polynomial identity we derive next holds on the entire line, even when the cubic is reducible. We use this distinction in Section~\ref{sec:fixedgap}.
+
+With $U_3=x^3$ and $V_3=y^3$, substituting $S=(n-U_3+V_3+x^2yT)/(xy^2)$ makes $\Delta$ a quartic in $T$. We compare this quartic with the square of a quadratic, following an argument that Poulakis~\cite[\S3]{poulakis1999} attributes to H.~L.~Montgomery. The quartic $(xy)^6\Delta$ has integer coefficients and leading coefficient $(x^4y^2)^2$. We match the coefficients of $T^4,T^3,T^2$ to leave a remainder of degree at most one. The resulting quadratic is
+\begin{equation}\label{eq:trace-quadratic}
+    Q_{\mathrm{tr}}(X)=x^4y^2X^2+x^2y(n-3U_3-V_3)X+(U_3-2n)(2U_3-V_3).
+\end{equation}
+Expanding gives
+\begin{equation}\label{eq:trace-square}
+    \begin{aligned}
+        (xy)^6\Delta-Q_{\mathrm{tr}}(T)^2 & =H_1T+H_0,                                 \\
+        H_1                               & =4x^2y(V_3-n)(n+U_3)(U_3+V_3),             \\
+        H_0/4                             & =(U_3+V_3)^2\bigl(n(U_3-V_3)-2U_3V_3\bigr) \\
+                                          & \qquad -(U_3n+V_3^2)(n-V_3)(n+U_3).
+    \end{aligned}
+\end{equation}
+If $n=V_3$ or $n=-U_3$, then $H_0$ is $-4V_3(U_3+V_3)^3$ or $-4U_3(U_3+V_3)^3$, respectively. If $U_3=-V_3$, then $H_0=4V_3(n-V_3)^3$. Thus $H_1$ and $H_0$ vanish together precisely when $y=-x$ and $n=-x^3$. In this case, $S=-T-3$ and $\Delta=(T^2+3T+9)^2$.
+
+\begin{lemma}\label{lem:traces}
+    Suppose $\eta$ is a nonrational unit of norm one in a cyclic cubic field and $x,y$ are nonzero integers. With $T,S,n$ as in~\eqref{eq:norm-traces}, set $B_*=\max\{|x|,|y|,|n|^{1/3}\}$. Unless $y=-x$ and $n=-x^3$, we have
+    \[
+        \max\{|T|,|S|\}\le143B_*^{12}.
+    \]
+\end{lemma}
+\begin{proof}
+    Outside the exceptional case just described, write $Q_{\mathrm{tr}}(X)=q_2X^2+q_1X+q_0$. We claim that
+    \[
+        |T|\le1+|q_1|+|q_0|+|H_1|+|H_0|.
+    \]
+    Otherwise, $H_1T+H_0\ne0$, since either $H_1=0$ and $H_0\ne0$, or $|H_1|\ge1$ and $|T|>|H_0|$. Since $q_2\ge1$ and $|T|$ exceeds the proposed bound, $Q_{\mathrm{tr}}(T)-|H_1T+H_0|\ge |T|(|T|-|q_1|-|H_1|)-|q_0|-|H_0|>0$. Every integer square distinct from $Q_{\mathrm{tr}}(T)^2$ differs from it by at least $2Q_{\mathrm{tr}}(T)-1\ge Q_{\mathrm{tr}}(T)$. This contradicts~\eqref{eq:trace-square}.
+
+    Using $|U_3|,|V_3|,|n|\le B_*^3$ gives
+    \[
+        |q_1|\le5B_*^6,\qquad |q_0|\le9B_*^6,\qquad |H_1|\le32B_*^{12},\qquad |H_0|\le96B_*^{12},
+    \]
+    where the two products in $H_0/4$ contribute at most $16B_*^{12}$ and $8B_*^{12}$. Hence $|T|\le143B_*^{12}$. Replacing $(x,y,\eta)$ by $(y,x,\eta^{-1})$ negates $n$ and interchanges the traces. The exceptional condition is unchanged, so the same bound holds for $S$.
+\end{proof}
+
+We next bound the coordinates for an arbitrary unit $\eta$ as in Lemma~\ref{lem:traces}. Suppose $xy\ne0$ and $0<|n|\le M$, where $n=\Nm(x-y\eta)$.
+
+If $r=0$, then $|x|=|y|=s$, so $s^3\mid n$. Suppose now that $r\ge1$. Negating both coordinates or replacing $(x,y,\eta)$ by $(y,x,\eta^{-1})$ changes the sign of $n$ and preserves $r$. We may therefore take $0<x<|y|$. Write $n$ for the signed norm after these changes. Now $a=x$ and $s=|y|$. With $d=s-a$, reducing~\eqref{eq:norm-traces} modulo $s$ and $a$ gives
+\begin{equation}\label{eq:norm-divisors}
+    s\mid a^3-n,\qquad s\mid n+d^3,\qquad a\mid n+y^3.
+\end{equation}
+If $r=a$ and $n\ne a^3$, the first divisibility gives $s\le |a^3-n|\le M+r^3$. If $r=d$ and $n\ne-d^3$, the second gives $s\le |n+d^3|\le M+r^3$. When $r=d$, $n=-d^3$ and $y>0$, we will apply the following lemma after dividing both coordinates by their greatest common divisor.
+
+\begin{lemma}\label{lem:cube}
+    Let $\eta$ be a nonrational unit of norm one in a cyclic cubic field. Suppose that $0<X<Y$ are relatively prime integers and
+    \[
+        \Nm(X-Y\eta)=(X-Y)^3.
+    \]
+    Then $X+Y\le100(Y-X)^2$.
+\end{lemma}
+\begin{proof}
+    Write $d_*=Y-X$, $\Pi=XY$ and $\Sigma=X+Y$. Comparing~\eqref{eq:norm-traces} with $(X-Y)^3$ gives $X(T-3)=Y(S-3)$. Thus for some integer $\kappa$ we have
+    \[
+        T=3+Y\kappa,\qquad S=3+X\kappa.
+    \]
+    We have $\kappa\ne0$, since otherwise $(\eta-1)^3=0$, contrary to the degree of $\eta$. Substituting these traces in~\eqref{eq:trace-discriminant} gives
+    \begin{equation}\label{eq:cube-square}
+        \frac{\Delta}{\kappa^2}=(\Pi\kappa+\Sigma)^2-4\Sigma d_*^2\kappa-\Sigma^2-27d_*^2,\qquad 4\Pi=\Sigma^2-d_*^2.
+    \end{equation}
+    The right-hand side is integral and a rational square, hence an integer square.
+
+    Suppose $\Sigma>100d_*^2$. Set $b_\kappa=|\kappa|$ and $W=\Pi b_\kappa+\operatorname{sgn}(\kappa)\Sigma$, so $W^2=(\Pi\kappa+\Sigma)^2$. We have $\Sigma\ge101$ and $d_*^2<\Sigma/100$. In particular,
+    \begin{equation}\label{eq:cube-spacing}
+        2W-5\ge (\Sigma^2-d_*^2)b_\kappa/2-2\Sigma-5>\tfrac25 \Sigma^2b_\kappa.
+    \end{equation}
+    If $b_\kappa\ge3$, then by~\eqref{eq:cube-square} and~\eqref{eq:cube-spacing} the distance from $\Delta/\kappa^2$ to $W^2$ is at most
+    \[
+        4\Sigma d_*^2b_\kappa+\Sigma^2+27d_*^2
+        <\left(\tfrac4{100}+\tfrac13+\tfrac{27}{300\Sigma}\right)\Sigma^2b_\kappa<2W-1.
+    \]
+    Hence $\Delta/\kappa^2=W^2$. Reducing~\eqref{eq:cube-square} modulo $\Sigma$ gives $\Sigma\mid27d_*^2$, contrary to $0<27d_*^2<\Sigma$.
+
+    For $b_\kappa=1,2$, take $i=2/b_\kappa$, which is an integer. When we subtract $(W-i)^2$ from $\Delta/\kappa^2$, the term $2iW$ contributes $2i\Pi b_\kappa=4\Pi=\Sigma^2-d_*^2$, cancelling the term $-\Sigma^2$ in~\eqref{eq:cube-square}. The remaining terms give
+    \begin{equation}\label{eq:shifted-square}
+        \frac{\Delta}{\kappa^2}-(W-i)^2=4\Sigma(1/\kappa-d_*^2\kappa)-28d_*^2-i^2.
+    \end{equation}
+    Since $i\le2$, we have $2(W-i)-1\ge2W-5$. Using~\eqref{eq:cube-spacing}, we bound the absolute value of the right-hand side by
+    \[
+        (8d_*^2+4)\Sigma+28d_*^2+4<\tfrac15 \Sigma^2<2(W-i)-1.
+    \]
+    Since $\Delta/\kappa^2$ is an integer square, it must equal $(W-i)^2$. For $|\kappa|\in\{1,2\}$, the coefficient $4/\kappa-4d_*^2\kappa$ of $\Sigma$ in~\eqref{eq:shifted-square} is an integer. Hence $\Sigma\mid28d_*^2+i^2$, contrary to $0<28d_*^2+i^2\le32d_*^2<\Sigma$.
+\end{proof}
+
+We return to the original coordinates $x,y$ and the twist $\alpha=\lambda^p\mu^q$. Write $n=\Nm(x-y\alpha)$ for the signed norm in~\eqref{eq:inequality} and put $\nu=\sqrt{p^2-pq+q^2}$. By~\eqref{eq:log-plane}, conjugating or inverting the twist leaves $\nu$ unchanged.
+
+\begin{theorem}\label{thm:twist-bound}
+    Suppose that~\eqref{eq:inequality} holds, $h\ge0$ and $xy\ne0$. Then
+    \begin{equation}\label{eq:height}
+        \nu\log\max\{2,h+1\}\le14\log\bigl(2\max\{s,|n|^{1/3}\}\bigr)
+    \end{equation}
+    unless $y=-x$ and $\nu=1$. If $r=0$, then $s^3\le |n|$; if $r\ge1$, then
+    \begin{equation}\label{eq:coordinates}
+        s\le\max\{M+r^3+r,100r^2\}.
+    \end{equation}
+\end{theorem}
+
+%The twists with $\nu=1$ are the three defining roots and their inverses. Each gives $n=-x^3$ when $y=-x$. Thus the exception in~\eqref{eq:height} is necessary. The estimate applies in particular whenever $pq(p-q)\ne0$, that is, whenever $\alpha$ is not a power of any one of the three roots.
+
+\begin{proof}
+    We first prove the coordinate bounds for any nonrational unit $\eta$ of norm one in a cyclic cubic field, assuming $xy\ne0$ and $0<|n|\le M$ with $n=\Nm(x-y\eta)$. If $r=0$, then $s^3\mid n$, so $s^3\le |n|$. If $r\ge1$, normalize as in the derivation of~\eqref{eq:norm-divisors}, so that $0<x<|y|$. In the coordinate argument $n$ denotes the signed norm after normalization and $d=s-a$.
+
+    Divide both coordinates by $g=\gcd(a,s)$, writing $X=x/g$ and $Y=y/g$. First suppose $r=a$. By~\eqref{eq:norm-divisors} we need only treat $n=a^3$. Dividing the norm by $g^3$ gives $\Nm(X-Y\eta)=X^3$, so $X\mid Y^3$. Thus $X=1$ and $1-Y\eta$ is a unit. Set $w=\operatorname{sgn}(Y)/\eta$. Both $w$ and $w-|Y|=w(1-Y\eta)$ are units, and $\Q(w-|Y|)=\Q(w)=\Q(\eta)$. Since $|Y|>X=1$, Komatsu~\cite[Corollary~5.2]{komatsu} applies to the ordered pair $(w-|Y|,w)$ and gives $|Y|\le22$. Hence $s\le22a\le100r^2$.
+
+    Now suppose $r=d$. The remaining case is $n=-d^3$. If $y=-s$, the last divisibility in~\eqref{eq:norm-divisors} gives $a\mid2d^3$. Hence $s\le2d^3+d\le M+d^3+d$. If $y=s$, Lemma~\ref{lem:cube} applies to $X,Y$ and gives
+    \[
+        s=gY\le g(X+Y)\le100g(Y-X)^2=100d^2/g.
+    \]
+    This proves~\eqref{eq:coordinates}.
+
+    For the height bound~\eqref{eq:height}, return to the original $x,y$ and take $\eta=\alpha$, with $T=\Tr(\alpha)$ and $S=\Tr(\alpha^{-1})$. We again allow $r=0$. To pass from bounds on the two traces to bounds on the exponents, we compare the lengths in~\eqref{eq:log-plane}.
+
+    Suppose that the conjugates of $\alpha$ and of $\alpha^{-1}$ all have absolute value at most $\exp(L_\infty)$. Then every coordinate of $\ell(\alpha)$ has absolute value at most $L_\infty$. Up to simultaneous negation and permutation, these coordinates are $L_1,L_2,-(L_1+L_2)$ with $L_1,L_2\ge0$. Thus
+    \[
+        \|\ell(\alpha)\|^2\le2(L_1+L_2)^2\le2L_\infty^2.
+    \]
+    One conjugate of $\lambda$ is $-1/(1+\lambda)$. The logarithms of the absolute values of the other two conjugates sum to $\log(1+\lambda)$, so
+    \[
+        \|\ell(\lambda)\|^2\ge\tfrac32\log^2(1+\lambda).
+    \]
+    It follows from~\eqref{eq:log-plane} and $\lambda>\max\{1,h\}$ that
+    \begin{equation}\label{eq:length-bound}
+        \nu\log\max\{2,h+1\}\le \frac{2L_\infty}{\sqrt3}.
+    \end{equation}
+
+    Write $B_*=\max\{s,|n|^{1/3}\}$. If $y\ne-x$ or $n\ne-x^3$, apply Lemma~\ref{lem:traces} and the Cauchy root bound to the cubic and its reciprocal. Every conjugate of $\alpha$ and of $\alpha^{-1}$ then has absolute value at most
+    \[
+        1+143B_*^{12}\le(2B_*)^{12}.
+    \]
+
+    It remains to consider $y=-x$ and $n=-x^3$. In this case~\eqref{eq:norm-traces} gives $S=-T-3$, so $\alpha$ is a root of $F_T(X,1)$. Inversion replaces the parameter $T$ by $-T-3$. Thus either $\alpha$ or its inverse is a root of $F_m(X,1)$ for some $m\ge-1$. If $m=h-1$, then $\alpha$ is a defining root or its inverse, giving $\nu=1$. Conversely, $\nu=1$ gives $(2p-q)^2+3q^2=4$, whose integer solutions are $\pm(1,0)$, $\pm(0,1)$ and $\pm(1,1)$. These give the three defining roots and their inverses. For each of them, $\Nm(1+\alpha)=-1$, since $F_{h-1}(-1,1)=1$ and inversion preserves $\Nm(1+\alpha)$ when $\Nm(\alpha)=1$. Thus $y=-x$ gives $n=-x^3$ independently of $h$, as in the example in the introduction.
+
+    If $m\ne h-1$, then $m$ and $h-1$ are distinct parameters at least $-1$. Both polynomials have splitting field $K$, since $\Q(\alpha)=K$ and $K/\Q$ is Galois. By Okazaki's classification, proved by Hoshi~\cite[Theorem~1.4]{hoshi}, we have $m\le2389$. Thus $|T|,|S|\le2392$, and the root bound is at most $2393<2^{12}$.
+
+    Thus, unless $y=-x$ and $\nu=1$, we may take $L_\infty=12\log(2B_*)$ in~\eqref{eq:length-bound}. Since $24/\sqrt3<14$, this proves~\eqref{eq:height}.
+\end{proof}
+
+\begin{corollary}\label{cor:scale}
+    Under the hypotheses of Theorem~\ref{thm:twist-bound}, outside its exceptional family,
+    \[
+        \max\{\log(2+s),\nu\log(2+h)\}\leq C\bigl(1+\log M+\log(1+r)\bigr)
+    \]
+    for a computable absolute constant $C>0$. In particular, for each fixed $A>0$, the bound~\eqref{eq:lw} holds for $1\le r\le M^A$, with a constant depending only on $A$.
+\end{corollary}
+\begin{proof}
+    For $r=0$ we have $s^3\le |n|\le M$. For $r\ge1$, \eqref{eq:coordinates} gives $s\le100M(1+r)^3$. Thus $\max\{s,|n|^{1/3}\}\le100M(1+r)^3$ in both cases. Apply~\eqref{eq:height} and use $h+2\le\max\{2,h+1\}^2$. If $1\le r\le M^A$, then $\log(1+r)\le\log 2+A\log M$. Since $\nu\ge1$ and $4\nu^2\ge3\max\{p^2,q^2,(p-q)^2\}$, this gives~\eqref{eq:lw}.
+\end{proof}
+
+For an example with $|n|>1$ in which $\alpha$ is not a power of a single defining root, take $h=2$ and $\alpha=\lambda^{-2}\mu$. Reduction modulo $F_1(X,1)$ gives $T=35$ and $S=-12$. Hence
+\[
+    \Nm(1+6\alpha)=1+6\cdot35-36\cdot12+216=-5.
+\]
+
+\section{Orders stable under conjugation}\label{sec:invariant-bounds}
+Suppose that~\eqref{eq:inequality} holds with $xy\ne0$ and that $\Z[\alpha]$ is stable under conjugation. We show that the coordinates are bounded by a fixed power of $2M$. By Theorem~\ref{thm:twist-bound}, this suffices for~\eqref{eq:lw} unless $y=-x$ and $\nu=1$.
+
+Lee and Louboutin classify the units that generate such orders. We give the change of normalization, since we will need these polynomials again when $|\Nm(x-y\alpha)|=1$.
+
+\begin{lemma}\label{lem:invariant-units}
+    Suppose $\eta$ is a nonrational unit of norm one in a cyclic cubic field $K$ and $\Z[\eta]$ is stable under conjugation. Up to inversion, $\eta$ is a root of $F_m(X,1)$ for some $m\ge-1$, or of one of the four polynomials
+    \begin{equation}\label{eq:sporadic}
+        X^3-TX^2+SX-1,\qquad
+        (T,S)\in\{(6,5),(9,6),(3,-4),(20,-9)\}.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    We apply Lee and Louboutin~\cite[Theorem~1]{leelouboutin2015}. None of the three conjugates has absolute value one. Since the product of their absolute values is one, after inversion if necessary, just one has absolute value greater than one. Change sign to make this conjugate positive and label the other two in decreasing order of absolute value. Inversion and change of sign preserve the order.
+
+    In this normalization, Lee and Louboutin give the four polynomials~\eqref{eq:sporadic} and the family $G_{a_0}(X)=X^3-a_0X^2+(a_0-3)X+1$ for $a_0\ge2$. In the four sporadic cases the normalized root has norm one, so it is conjugate to $\eta$ or $\eta^{-1}$. A root of $G_{a_0}$ has norm $-1$, so in this case the normalized root is conjugate to $-\eta$ or $-\eta^{-1}$. Since $X^3G_{a_0}(-1/X)=F_{a_0-3}(X,1)$, either $\eta$ or $\eta^{-1}$ is a root of $F_{a_0-3}(X,1)$, with $a_0-3\ge-1$.
+\end{proof}
+
+The parameter $m$ furnished by the lemma can differ from $h-1$. In estimating the coordinates, we can allow all $m\ge-1$.
+
+\begin{corollary}\label{cor:invariant-bound}
+    Suppose that~\eqref{eq:inequality} holds, $h\ge0$, $xy\ne0$ and $\Z[\alpha]$ is stable under conjugation. Then
+    \[
+        \max\{\log(2+s),\nu\log(2+h)\}\leq C(1+\log M)
+    \]
+    for a computable absolute constant $C>0$, unless $y=-x$ and $\nu=1$. In particular, if $\Z[\alpha]$ is stable under conjugation, the bound holds for every primitive solution of~\eqref{eq:inequality} with $h\ge0$ and $s\ge2$.
+\end{corollary}
+\begin{proof}
+    The common divisor $g=\gcd(x,y)$ satisfies $g^3\mid n$, whence $g\le M^{1/3}$. It suffices to bound $s/g$ by a fixed power of $2M$. Replacing $(x,y,\alpha)$ by $(y,x,\alpha^{-1})$ negates $n$ and preserves $s$ and $g$. Thus we may take $\alpha$ to be a root of one of the cubics in Lemma~\ref{lem:invariant-units}.
+
+    The four norm forms from~\eqref{eq:sporadic} and the forms $F_m$ with $-1\le m<100$ are irreducible cubics with coefficients of absolute value at most $102$. Since $0<|n|/g^3\le M$ and $3M\ge3$, we may take $H=102$ and $B=3M$ in Bugeaud and Gy\H{o}ry~\cite[Theorem~3]{bugeaudgyorythue}. With the degree and $H$ fixed, their bound gives $s/g<(3M)^C\le(2M)^{2C}$ for a computable absolute constant $C$.
+
+    Suppose $m\ge100$. By Lettl, Peth\H{o} and Voutier~\cite[Lemma~10]{lettlpethovoutier}, we can choose a primitive pair $(X,Y)$ in the orbit of $(x/g,y/g)$ under $(X_1,X_2)\mapsto(-X_2,X_1+X_2)$ such that
+    \[
+        -Y/2<X\le Y,\qquad |F_m(X,Y)|=|n|/g^3.
+    \]
+    The coordinates in this orbit are among $\pm X,\pm Y,\pm(X+Y)$, so $s/g\le2Y$. With $n_0=|n|/g^3$, there are two cases. If $Y<8n_0/(2m+3)$, then $Y<n_0$. Otherwise, Corollary~3 of the same paper gives
+    \[
+        Y<0.4(120n_0)^{1+\vartheta_m},\qquad
+        \vartheta_m=\frac{2.14}{\log(m+3/2)-3.44}<2.
+    \]
+    The denominator in $\vartheta_m$ exceeds $1.07$, since $m\ge100$ and $\log(101.5)>4.51$. In either case $s/g\le2Y<(120n_0)^3$, and hence $s<120^3|n|^3/g^8\le120^3M^3$. Together with the small-parameter estimate, this gives $\log(2+s)\leq C(1+\log M)$ for a computable absolute constant $C>0$. Outside the exception, \eqref{eq:height} and $h+2\le\max\{2,h+1\}^2$ give $\nu\log(2+h)\leq C(1+\log M)$ after increasing $C$ if necessary. If a primitive solution has $y=-x$, then $s=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:partial}]
+    Since $r\ge1$, both coordinates are nonzero and $|x|\ne|y|$. Thus the exceptional family in Theorem~\ref{thm:twist-bound} cannot occur. Corollary~\ref{cor:scale} gives part~\textup{(i)}. For part~\textup{(ii)}, apply Corollary~\ref{cor:invariant-bound} and use $\nu\ge1$ and $4\nu^2\ge3\max\{(p-q)^2,q^2\}$.
+\end{proof}
+
+We now ask which twists generate orders stable under conjugation. For $\nu=1$ each twist generates $A_h$, so we need only consider $\nu>1$. We impose no norm equation on $x-y\alpha$. When two parameters give the same field, the inclusion of orders in~\eqref{eq:twist-index} restricts which parameter can occur as $h$.
+
+\begin{proposition}\label{prop:invariant-twists}
+    Up to conjugation and inversion, there are exactly eleven pairs $(h,\alpha)$ with $h\ge0$, $\nu>1$ and $\Z[\alpha]$ stable under conjugation. They satisfy the sharp bounds
+    \[
+        h\le3,\qquad \nu^2\le97.
+    \]
+\end{proposition}
+\begin{proof}
+    Inversion preserves both $\Z[\alpha]$ and $\nu$. By Lemma~\ref{lem:invariant-units}, we may therefore suppose that the minimal polynomial of $\alpha$ is $F_m(X,1)$ with $m\ge-1$ or one of the four polynomials in~\eqref{eq:sporadic}. Write $d_b=b^2+b+7$ for $b\ge0$. By~\eqref{eq:twist-index}, $d_h$ divides $j$.
+
+    In the first case, set $b=m+1$. Then $j=d_b$. If $b=h$, then $\alpha$ is a conjugate of $\lambda$, contrary to $\nu>1$ by~\eqref{eq:log-plane}. Hence $d_h\mid d_b$ gives $h<b$. Both cubics have splitting field $K$. In Okazaki's classification of repeated fields, proved by Hoshi~\cite[Theorem~1.4]{hoshi}, adding one to each parameter gives the four sets
+    \begin{equation}\label{eq:repeated-parameters}
+        \{0,6,13,1260\},\qquad \{1,4,55\},\qquad \{2,67\},\qquad \{3,2390\}.
+    \end{equation}
+    At the least parameter $i$ in each set, the field discriminant divides $\disc(A_i)=d_i^2$. These four squares are $7^2,9^2,13^2,19^2$, respectively. They are pairwise coprime, and each field discriminant exceeds one by Minkowski's bound. Thus the four fields are distinct, and $h,b$ lie in the same set in~\eqref{eq:repeated-parameters}. In each set, only the first parameter can serve as $h$. Indeed, the corresponding values of $d_b$ are
+    \[
+        (7,49,189,1588867),\quad (9,27,3087),\quad (13,4563),\quad (19,5714497),
+    \]
+    and only the first entry in each list divides a later one. It divides every later entry. In the sporadic cases, $j=7,9,7,7$, in the order of~\eqref{eq:sporadic}, so $h=0,1,0,0$, respectively.
+
+    There remain seven choices of $(h,b)$ in the simplest cubic family and four sporadic cases. Consider a candidate cubic $X^3-TX^2+SX-1$ at its proposed parameter $h$. Once we exhibit a root $\lambda^p\mu^q$ in $K$, its other two roots are the conjugates of that root, since the cubic is irreducible and $K/\Q$ is Galois. It remains to check that the order generated by the exhibited root is stable. Table~\ref{tab:invariant-twists} gives the exponents of a representative $\alpha$ in each case. In each row, $T=\Tr(\alpha)$ and $S=\Tr(\alpha^{-1})$.
+
+    \begin{table}[htbp]
+        \centering
+        \(\begin{array}{rrrrrr}
+            \toprule
+            h & T    & S     & p  & q  & \nu^2 \\
+            \midrule
+            0 & 5    & -8    & -2 & 1  & 7     \\
+            0 & 12   & -15   & 3  & -1 & 13    \\
+            0 & 1259 & -1262 & -8 & 3  & 97    \\
+            1 & 3    & -6    & 1  & -1 & 3     \\
+            1 & 54   & -57   & -2 & 3  & 19    \\
+            2 & 66   & -69   & 1  & -3 & 13    \\
+            3 & 2389 & -2392 & 1  & -5 & 31    \\
+            \midrule
+            0 & 6    & 5     & -2 & 0  & 4     \\
+            1 & 9    & 6     & -2 & 0  & 4     \\
+            0 & 3    & -4    & 1  & -1 & 3     \\
+            0 & 20   & -9    & 1  & -3 & 13    \\
+            \bottomrule
+        \end{array}\)
+        \par\medskip
+        \caption{The eleven pairs $(h,\alpha)$ with $h\ge0$, $\nu>1$ and $\Z[\alpha]$ stable under conjugation, up to conjugation and inversion.}
+        \label{tab:invariant-twists}
+    \end{table}
+
+    To check the entries, denote by $L_\lambda$ the matrix of multiplication by $\lambda$ in the basis $(1,\lambda,\lambda^2)$. With $I_3$ the identity matrix, direct expansion in each row gives
+    \[
+        L_\lambda=\begin{pmatrix}0&0&1\\1&0&h+2\\0&1&h-1\end{pmatrix},\qquad
+        \det\bigl(XI_3-L_\lambda^p(-I_3-L_\lambda^{-1})^q\bigr)=X^3-TX^2+SX-1.
+    \]
+    For example, at $h=0$, the first column of $L_\lambda^{-8}(-I_3-L_\lambda^{-1})^3$ gives $\lambda^{-8}\mu^3=1233-305\lambda-549\lambda^2$, with trace $1259$ and inverse trace $-1262$.
+
+    In the first seven rows of Table~\ref{tab:invariant-twists}, iterating $z\mapsto-1-z^{-1}$ gives the other roots in $\Z[\alpha]$, since each root is a unit and its inverse is an integer polynomial in it. In the last four rows, $j=d_h$, so $\Z[\alpha]=A_h$. Thus every order in the table is stable under conjugation.
+
+    For fixed $h$, no two trace pairs agree, even after interchange. The roots in each row are conjugate, and~\eqref{eq:log-plane} gives the same $\nu^2$ for each root and its inverse. This proves the classification. The largest entries in the first and last columns give the stated bounds.
+
+    Both bounds are attained even for $(x,y)=(1,2)$ in~\eqref{eq:inequality}. Indeed, $\Nm(1-2\alpha)=-7-2T+4S$ is $-14353$ in the row with $h=3$ and $-7573$ in the row with $\nu^2=97$.
+\end{proof}
+
+Even when $\Z[\alpha]$ is stable under conjugation, the smaller order $\Z[x-y\alpha]$ need not be stable for $|y|>1$. To compare the two orders we measure the index of each in the order generated by its conjugates.
+
+For an order $B$ in a cyclic cubic field, write $C(B)$ for the order generated by the conjugates of $B$ and put $\iota(B)=[C(B):B]$. Thus $\iota(B)=1$ precisely when $B$ is stable under conjugation.
+
+\begin{corollary}\label{cor:affine-stability}
+    Suppose $\alpha$ is a nonrational algebraic integer in a cyclic cubic field $K$, with minimal polynomial $X^3-TX^2+SX-N_\alpha$. Here $T=\Tr(\alpha)$, $N_\alpha=\Nm(\alpha)$ and $S=N_\alpha\Tr(\alpha^{-1})$. Set $j=\sqrt{\disc(\Z[\alpha])}$, $H=T^2-3S$ and $c_\alpha=H/\gcd(j,H)$. For $\beta=x-y\alpha$ with $x,y\in\Z$ and $y\ne0$, we have
+    \begin{equation}\label{eq:affine-index}
+        \iota(\Z[\beta])=\iota(\Z[\alpha])\,\frac{|y|}{\gcd(|y|,c_\alpha)}.
+    \end{equation}
+    Thus $\iota(\Z[\beta])=\iota(\Z[\alpha])$ exactly when $|y|\mid c_\alpha$. In particular, $\Z[\beta]$ is stable if and only if $\Z[\alpha]$ is stable and $|y|\mid c_\alpha$.
+
+    As $K$ and the norm-one unit $\alpha$ vary, the possible values of $|y|$ for which $\Z[\beta]$ is stable are $1,3,7,61$. The last value forces $(T,S)=(20,-9)$.
+\end{corollary}
+\begin{proof}
+    Write $C_\alpha=C(\Z[\alpha])$ and choose a generator $\sigma$ of $\operatorname{Gal}(K/\Q)$. Lee and Louboutin~\cite[Theorem~2]{leelouboutin2016} give a $\Z$-basis $(1,\alpha,\omega_C)$ of $C_\alpha$. In our notation their discriminant formula is $\sqrt{\disc(C_\alpha)}=\gcd(j,H,3TN_\alpha-S^2)$. We show that the first two entries suffice. Denote the $\omega_C$-coefficients of $\alpha^2$ and $\sigma\alpha$ by $\gamma_2$ and $\gamma_\sigma$, respectively.
+
+    Suppose a rational prime $\varpi$ divides both coefficients. The images of the basis elements form an $\mathbb F_{\varpi}$-basis of $C_\alpha/\varpi C_\alpha$, even when $\varpi$ ramifies in $K$. Since $\varpi\mid\gamma_2$, the span $\mathcal V$ of $1,\bar\alpha$ contains $\bar\alpha^2$ and is closed under multiplication. Since $\varpi\mid\gamma_\sigma$, it also contains $\overline{\sigma\alpha}$ and hence $\overline{\sigma^2\alpha}=\bar T-\bar\alpha-\overline{\sigma\alpha}$. These three conjugate images generate $C_\alpha/\varpi C_\alpha$ as an algebra. This would give $\mathcal V=C_\alpha/\varpi C_\alpha$, although $\mathcal V$ has dimension two. Hence $\gcd(\gamma_2,\gamma_\sigma)=1$.
+
+    Set $\delta_C=\sqrt{\disc(C_\alpha)}$. This is an integer, since the Galois group permutes the rows of the embedding matrix of the basis by even permutations and its determinant is an algebraic integer. The determinant of the conjugate rows of $(1,\alpha,\alpha^2)$ has absolute value $|\gamma_2|\delta_C=j$. Write $\alpha_i=\sigma^i\alpha$ for $0\le i\le2$. With rows ordered by $\mathrm{id},\sigma,\sigma^2$, the determinant for $(1,\alpha,\sigma\alpha)$ is $S-(\alpha_0^2+\alpha_1^2+\alpha_2^2)=3S-T^2$. Thus $|\gamma_\sigma|\delta_C=H$, where
+    \begin{equation}\label{eq:affine-H}
+        H=\tfrac12\bigl((\alpha_0-\alpha_1)^2+(\alpha_1-\alpha_2)^2+(\alpha_2-\alpha_0)^2\bigr)>0.
+    \end{equation}
+    It follows that $\delta_C=\gcd(j,H)$ and $\iota(\Z[\alpha])=j/\delta_C$. In the stable case, $c_\alpha=H/j$ is the absolute value of the coefficient of $\alpha^2$ in $\sigma\alpha$.
+
+    Passing from $\alpha$ to $\beta$ multiplies each difference of conjugates by $-y$. The discriminant formula gives the factor $|y|^3$ for $j$, and~\eqref{eq:affine-H} gives the factor $y^2$ for $H$. Thus $\iota(\Z[\beta])=|y|j/\gcd(|y|j,H)$, which gives~\eqref{eq:affine-index} since $j/\delta_C$ and $c_\alpha$ are coprime.
+
+    Now suppose $\Nm(\alpha)=1$ and $\Z[\alpha]$ is stable. For a root of $F_m(X,1)$ or its inverse, $T^2-3S=m^2+3m+9=j$. For the four polynomials in~\eqref{eq:sporadic}, we obtain $c_\alpha=3,7,3,61$, respectively. Inversion interchanges $T,S$ and preserves $j$, giving $1,1,1,3$ for the inverses. Lemma~\ref{lem:invariant-units} exhausts the possibilities, and the twists in Proposition~\ref{prop:invariant-twists} realize all four values of $|y|$.
+\end{proof}
+
+\section{From \texorpdfstring{$\abs{\Nm(x-y\alpha)}=1$}{|N(x-yα)| = 1} to weighted pairs}\label{sec:correspondence}
+We now take a normalized solution of~\eqref{eq:twisted}. Write $n=\Nm(x-y\alpha)$ for its signed norm. As in the introduction, we identify conjugate twists at fixed $h,x,y$.
+
+With $a=x$, $s=|y|$ and $\epsilon_y=y/s$, define
+\begin{equation}\label{eq:pair-from-twist}
+    \beta=x-y\alpha,\qquad u=\beta^{-1},\qquad v=-\epsilon_y\alpha\beta^{-1}.
+\end{equation}
+Then $au+sv=1$ and $u,v$ are units. If either were rational, then both would be rational, whereas $v/u=-\epsilon_y\alpha$ has degree three.
+
+For the converse, let $K$ be any cyclic cubic field. Suppose that $a,s$ are positive integers and that $u,v\in\OK^\times$ are nonrational and satisfy $au+sv=1$. For fixed $(a,s)$, we use simultaneous $\Q$-isomorphism as in the introduction. Since $\Q(u)=K$, the three automorphisms of $K$ give three distinct ordered pairs in each class in a fixed model of the field. If $u,v$ were linearly dependent over $\Q$, then $1=au+sv$ would be a rational multiple of $u$. Thus $u,v$ are independent, and the coefficients $a,s$ are unique.
+
+For a weighted pair $(u,v)$, write $R=\Z[u,v]$ for its joint order and $t=u/v$ for its ratio. Set $n=\Nm(u)$, $e=\Nm(v)$ and $c=ne=\Nm(t)$. For a pair obtained from a twist, $\Nm(u)=\Nm(\beta)^{-1}=\Nm(\beta)$ since $\Nm(\beta)=\pm1$. Thus the two meanings of $n$ agree.
+
+For every weighted pair, $at+s=v^{-1}$, so a rational $t$ would make $v$ rational. The inverse of a unit is an integer polynomial in that unit. Hence $t=uv^{-1}$ belongs to $R$, while $v=(at+s)^{-1}$ and $u=tv$ belong to $\Z[t]$. Since $t$ and $t^{-1}$ generate the same order and $c=\pm1$, we obtain
+\begin{equation}\label{eq:R}
+    R=\Z[t]=\Z[c/t].
+\end{equation}
+The generator $\eta=c/t$ has norm one and satisfies $a+cs\eta=u^{-1}$. To recover a twist, we need to know when $\eta$ is a product of powers of the two defining roots.
+
+We now return to the order $A_h$ in $\Q(\lambda)$. By Thomas~\cite[Theorem~(3.10)]{thomas1979}, $\lambda,\lambda+1$ are fundamental units of $A_h$. Since $\mu=-(\lambda+1)/\lambda$, $\lambda,\mu$ are also fundamental units of $A_h$. We have $\Nm(\lambda)=\Nm(\mu)=1$, whereas $\Nm(-1)=-1$. Thus $\lambda,\mu$ freely generate the norm-one subgroup of $A_h^\times$. Its nonidentity elements are precisely the twists, each with a unique exponent pair.
+
+\begin{proposition}\label{prop:twist-order}
+    Fix $h\ge0$. Normalize the solutions of~\eqref{eq:twisted} by $0<x<|y|$ and identify conjugate twists for fixed $x,y$. Then~\eqref{eq:pair-from-twist} gives a bijection between these classes and the simultaneous $\Q$-isomorphism classes of ordered pairs $(u,v)$ with the following properties. The elements $u,v$ are nonrational units in a cyclic cubic field and satisfy~\eqref{eq:weighted} for integers $1\le a<s$. Their joint order $\Z[u,v]$ embeds in $A_h$.
+\end{proposition}
+\begin{proof}
+    Starting with a twist, we have $t=-\epsilon_y/\alpha$ and hence $c=-\epsilon_y$. Thus
+    \begin{equation}\label{eq:twist-return}
+        \alpha=c/t,\qquad x=a,\qquad y=-cs,\qquad \Nm(x-y\alpha)=n.
+    \end{equation}
+    In particular, $R=\Z[\alpha]\subseteq A_h$. Conjugating $\alpha$ conjugates both units.
+
+    Conversely, use an embedding to regard $R$ as a suborder of $A_h$, and set $\alpha=c/t$. Both $\alpha$ and $\alpha^{-1}=ct$ belong to $R$. Thus $\alpha$ is a norm-one unit of $A_h$. By Thomas's result, $\alpha=\lambda^p\mu^q$, with $(p,q)\ne(0,0)$ since $t$ is nonrational. With the coordinates in~\eqref{eq:twist-return} we have $x-y\alpha=u^{-1}$ and $\epsilon_y=-c$, so~\eqref{eq:pair-from-twist} recovers $u$ and $c\alpha u=v$. Since $\Q(t)=K$, each embedding of $R$ in $A_h$ extends uniquely to a field embedding $K\to\Q(\lambda)$. Both fields have degree three, so the extension is an isomorphism. Two such isomorphisms differ by an automorphism of $\Q(\lambda)$ and give conjugate twists at the same coordinates.
+\end{proof}
+
+A weighted class can occur at more than one parameter. For instance, at $(x,y)=(2,3)$, the polynomial
+\begin{equation}\label{eq:two-parameters}
+    X^3-30X^2+21X-1
+\end{equation}
+is the minimal polynomial of $\lambda^{-2}\mu^2$ at $h=1$ and of $\lambda^{-2}$ at $h=4$. For either twist, \eqref{eq:norm-traces} gives $\Nm(2-3\alpha)=8-360+378-27=-1$. The isomorphism sending one root of~\eqref{eq:two-parameters} to the other carries the units $(u,v)$ at $(2,3)$ to the corresponding units. At $h=1$, the exponents $(-2,2)$ lie on none of the lines $p=0$, $q=0$, $p=q$, so no power of a single defining root suffices. At $h=4$ the twist is a power of $\lambda$.
+
+For a fixed field $K$, Evertse and Gy\H{o}ry~\cite[Theorem~1]{evertsegyory1988} bound the number of solutions of~\eqref{eq:weighted} in $\OK^\times$ independently of $a,s$. The unit group is finitely generated, and the nondegeneracy condition holds since neither summand vanishes.
+
+It follows from Brindza and Gy\H{o}ry~\cite[Theorem~1 and Corollary~1]{brindzagyory} that in a fixed cubic field only finitely many pairs of positive integer weights admit a nonrational solution. Take the absolute norm bound in their equation (2) to be $1$, so the unknowns are units. A cubic field has no quadratic subfield, so a nonrational solution is nontrivial in their sense. Their $\Q$-equivalence of coefficient triples allows a common rational factor and an independent sign in each entry. For two equivalent positive triples $(a,s,1)$ and $(a',s',1)$, the last entry forces the factor to have absolute value one. Positivity then gives $a'=a$ and $s'=s$.
+
+We now fix a condition on the weights and allow the cyclic cubic field $K$ to vary. We use the conductor to distinguish the field discriminant from the discriminants of its orders. The conductor $\mathfrak f_K$ of $K$ is the least positive integer $f$ for which $K$ embeds in $\Q(\zeta_f)$, where $\zeta_f$ is a primitive $f$-th root of unity. The two nontrivial characters of $\operatorname{Gal}(K/\Q)$ are inverses and have the same conductor $\mathfrak f_K$. Hence the conductor-discriminant formula gives $\disc(\OK)=\mathfrak f_K^2$. For every order $B$ in $K$, the discriminant-index formula now gives
+\begin{equation}\label{eq:order-conductor}
+    \sqrt{\disc(B)}=\mathfrak f_K[\OK:B].
+\end{equation}
+
+In the boundary case $a=1$, write $w=-u/v$. Dividing $u+sv=1$ by $v$ gives $w-s=-v^{-1}$, so $(w-s,w)$ is an ordered pair of cubic units with difference $s$. Komatsu~\cite[Theorem~1.4]{komatsu} shows that for $s>1$ the field has conductor $7$, $9$, or $13$. His Theorem~5.1 classifies the pairs with nonzero rational difference. The corresponding sum is $w+(s-w)=s$. Tinkov\'a, Visser, and Yatsyna~\cite{tinkovavisseryatsyna} classify such sums under an equivalence that also allows the summands to be interchanged. For $a>1$, division by $v$ gives $s=v^{-1}-au/v$, where $|\Nm(au/v)|=a^3$.
+
+Fix $r=\min\{a,s-a\}\ge1$ with $1\le a<s$. For $\eta=c/t$ and $(x,y)=(a,-cs)$ we have $x-y\eta=u^{-1}$, so $M=1$. The proof of~\eqref{eq:coordinates} applies to every nonrational unit of norm one in a cyclic cubic field. In Lemma~\ref{lem:traces} we have $B_*=s$, and $|y|>x$ excludes its exceptional case. Hence
+\begin{equation}\label{eq:weighted-search-bounds}
+    s\le\max\{1+r^3+r,100r^2\},\qquad \max\{|\Tr(\eta)|,|\Tr(\eta^{-1})|\}\le143s^{12}.
+\end{equation}
+Take every integer $s$ from $2r$ to the upper bound in~\eqref{eq:weighted-search-bounds} and take $a\in\{r,s-r\}$. These are exactly the weights in this range with $\min\{a,s-a\}=r$. For each $c=\pm1$, enumerate the irreducible cubics $X^3-TX^2+SX-1$ with integer coefficients in the trace range of~\eqref{eq:weighted-search-bounds} and with square discriminant. For a root $\eta$, the norm test $\Nm(a+cs\eta)=\pm1$ reads $a^3+ca^2sT+as^2S+cs^3=\pm1$ by~\eqref{eq:norm-traces}. When it holds, $u=(a+cs\eta)^{-1}$ and $v=c\eta u$ are units satisfying~\eqref{eq:weighted}. Since $v/u=c\eta$ is nonrational, so are $u$ and $v$. The three roots are conjugate in the cyclic field $\Q(\eta)$, so one root gives a representative. Conversely, the ordered pair determines its weights, $c=\Nm(u/v)$ and $\eta=cv/u$, hence $T,S$. Thus each retained choice gives one simultaneous $\Q$-isomorphism class.
+
+For $1<a<s$, fixing either $a$ or $s-a$ bounds $r$. Taking the union of the searches for the possible values of $r$ therefore gives finiteness in both cases. In the classification for $r\le3$ in Section~\ref{sec:twists}, we first restrict the weights by congruences when $a>1$ and $s-a>1$. For each remaining choice of weights and norm signs, Section~\ref{sec:fixedgap} replaces the search over the two traces by a search over one integer.
+
+\section{A fixed weight or a fixed gap}\label{sec:fixedgap}
+Suppose that the nonrational units $u,v$ in a cyclic cubic field $K$ satisfy~\eqref{eq:weighted}. In this section $a,s>1$ denote the coefficients of $u,v$, respectively. We allow $s<a$ and use $r=\min\{a,s-a\}$ only when $a<s$. As before, write $n=\Nm(u)$, $e=\Nm(v)$ and $c=ne$. For fixed weights and signs, an integer $k$ parametrizes the possible minimal polynomials of $t=u/v$. We use the trace identity~\eqref{eq:trace-square} for $c/t$ to bound $k$.
+
+\begin{lemma}\label{lem:ratio}
+    Every pair in \eqref{eq:weighted} satisfies
+    \begin{equation}\label{eq:filters}
+        \gcd(a,s)=1,\qquad s\mid na^3-1,\qquad a\mid es^3-1.
+    \end{equation}
+    The ratio $t=u/v$ is a nonrational unit, with minimal polynomial
+    \begin{equation}\label{eq:P}
+        P(X)=X^3+EX^2+FX-c,\qquad E,F\in\Z,\quad c=ne.
+    \end{equation}
+    The discriminant of $P$ is a positive square, and its coefficients satisfy
+    \begin{equation}\label{eq:normline}
+        s^3-as^2E+a^2sF+ca^3=e.
+    \end{equation}
+    Conversely, fix integers $a,s>1$ and signs $n,e\in\{\pm1\}$, and set $c=ne$. Suppose that an irreducible polynomial \eqref{eq:P} has square discriminant and that its coefficients satisfy \eqref{eq:normline}. For any root $t$, the elements $v=(at+s)^{-1}$ and $u=tv$ are nonrational units in the cyclic cubic field $\Q(t)$. They satisfy~\eqref{eq:weighted} and have norms $\Nm(u)=n$ and $\Nm(v)=e$.
+\end{lemma}
+\begin{proof}
+    A common divisor of $a,s$ divides $1$ in $\OK$, so its reciprocal is a rational algebraic integer. Taking norms of $au=1-sv$ modulo $s$ and of $sv=1-au$ modulo $a$ gives the divisibilities. The nonrational unit $t$ has norm $c$, and expanding $\Nm(at+s)=\Nm(v^{-1})=e$ gives~\eqref{eq:normline}. The Galois group acts on the three roots of $P$ by even permutations. The product of their pairwise differences is therefore a nonzero rational algebraic integer, and its square is $\disc(P)$.
+
+    For the converse, a monic irreducible cubic with square discriminant defines a cyclic cubic field. Its constant coefficient makes $t$ a unit, and \eqref{eq:normline} makes $at+s$ a unit. Thus $v=(at+s)^{-1}$ and $u=tv$ are units of norms $e$ and $ce=n$, respectively, and satisfy the weighted equation. If either were rational, the equation would make both rational, contrary to the degree of $t$.
+
+    The two constructions are inverse to each other. Conjugating $t$ conjugates both $u$ and $v$ by the same automorphism. Hence, for fixed weights and signs, each admissible polynomial gives exactly one class of ordered pairs.
+\end{proof}
+
+Fix integers $a,s>1$ and signs $n,e$ satisfying~\eqref{eq:filters}, and set $c=ne$. Equation~\eqref{eq:normline} reads $sE-aF=L_0$, where $L_0=(s^3-e+ca^3)/(as)$. The numerator is divisible by both $a$ and $s$, so coprimality gives $L_0\in\Z$. Choose the unique $E_\ast\in\{0,\ldots,a-1\}$ with $sE_\ast\equiv L_0\pmod a$, and set $F_\ast=(sE_\ast-L_0)/a$. Every integral solution is then of the form
+\begin{equation}\label{eq:line}
+    E=E_\ast+ak,\qquad F=F_\ast+sk,\qquad k\in\Z.
+\end{equation}
+
+Write $P_k(X)$ for the cubic~\eqref{eq:P} with coefficients given by~\eqref{eq:line}. Its discriminant $D(k)=\disc_X(P_k)$ is
+\begin{equation}\label{eq:disc}
+    D(k)=E^2F^2-4F^3+4cE^3-18cEF-27.
+\end{equation}
+The polynomial $D$ has integer coefficients, degree four and leading coefficient $(as)^2$. By Lemma~\ref{lem:ratio}, we seek the integers $k$ for which $D(k)$ is a positive square and $P_k$ is irreducible.
+
+For a weighted pair, $\Nm(at+s)=e$, so $e(at+s)$ has norm one. This norm identity is one of the hypotheses in Minemura's theorem on generators of the norm-one units of $\Z[\theta]$~\cite[Theorem~2]{minemura}. Taking $\theta=t$ and substituting $(ea,es,ne,E,F)$ for his $(a,b,c,e,f)$ gives~\eqref{eq:normline} after multiplication by $e$.
+
+To bound $k$ we use the coefficient of $X$ in the minimal polynomial of $u$. We first extend the construction of $u$ to the whole line~\eqref{eq:line}, including the values of $k$ for which $P_k$ is reducible. Write $t_1,t_2,t_3$ for the roots of $P_k$, counted with multiplicity. By~\eqref{eq:normline}, $\prod_i(at_i+s)=e$, so we can define $v_i=(at_i+s)^{-1}$ and $u_i=t_iv_i$.
+
+Define the coefficients $T_u,b_u$ on this line by
+\[
+    f_u(X)=\prod_i(X-u_i)=X^3-T_uX^2+b_uX-n,
+\]
+where the constant term follows from $\prod_i u_i=c/e=n$. Thus $T_u$ is the sum of the $u_i$ even when $f_u$ is reducible. The quantity $\gamma=(1-a^3n-s^3e)/a$ is integral by~\eqref{eq:filters}. We claim that
+\begin{equation}\label{eq:old}
+    \begin{aligned}
+        T_u & =ab_u+\gamma,\qquad F=\frac{b_u-3an}{es},      \\
+        b_u & =es^2k+esF_\ast+3an,\qquad \disc(f_u)=s^6D(k).
+    \end{aligned}
+\end{equation}
+
+Since $1-au_i=sv_i$ and $\prod_i v_i=e$, we have $1-aT_u+a^2b_u-a^3n=es^3$. Solving for $T_u$ gives the first relation in~\eqref{eq:old}. From $t_i^{-1}=(u_i^{-1}-a)/s$ and $\sum_i u_i^{-1}=b_u/n$ we get $F=c\sum_i t_i^{-1}=(b_u-3an)/(es)$. Substituting $F=F_\ast+sk$ gives the formula for $b_u$, so $b_u,T_u\in\Z$ for every integer $k$. Finally, $u_i-u_j=s(t_i-t_j)/((at_i+s)(at_j+s))$. Multiplying the three squared differences gives $\disc(f_u)=s^6D(k)/e^4=s^6D(k)$.
+
+For a solution, $R=\Z[t]$ by~\eqref{eq:R}, so $D(k)=\disc(R)$. Write $J=[\OK:R]$ for the additive index of the joint order. By~\eqref{eq:order-conductor}, $\sqrt{D(k)}=\mathfrak f_K J$. When the pair comes from a twist, $R=\Z[\alpha]$ inside $A_h$, so~\eqref{eq:twist-index} gives
+\[
+    j=\mathfrak f_K J=(h^2+h+7)[A_h:R].
+\]
+Since $\Z[u]\subseteq R$ and $u$ has degree three, $\disc(f_u)=[R:\Z[u]]^2 D(k)$. Comparing with~\eqref{eq:old} gives $[R:\Z[u]]=s^3$. Interchanging the weights gives $[R:\Z[v]]=a^3$. Thus $[\OK:\Z[u]]=Js^3$ and $[\OK:\Z[v]]=Ja^3$. Since $\gcd(a,s)=1$, the greatest common divisor of these indices is $J$.
+
+For any weighted pair, even when one weight is $1$, we have $u^{-1}=a+s/t$ and $v^{-1}=s+at$. Each unit generates the same order as its inverse, and $\Z[t]=\Z[t^{-1}]=R$ by~\eqref{eq:R}. Apply~\eqref{eq:affine-index} first with $(\alpha,x,y)=(t^{-1},a,-s)$ and then with $(\alpha,x,y)=(t,s,-a)$. The quotients $\iota(\Z[u])/\iota(R)$ and $\iota(\Z[v])/\iota(R)$ are positive integers dividing $s$ and $a$, respectively. Since $\gcd(a,s)=1$, we obtain
+\[
+    \gcd\bigl(\iota(\Z[u]),\iota(\Z[v])\bigr)=\iota(R).
+\]
+
+We return to the problem of bounding $k$. By~\eqref{eq:old}, $b_u$ is a linear function of $k$ with nonzero slope $es^2$. A bound for $|b_u|$ therefore gives a finite interval of integers to test.
+
+\begin{proposition}\label{prop:positive}
+    Fix integers $a,s>1$ and signs $n,e\in\{\pm1\}$ satisfying~\eqref{eq:filters}. If $k\in\Z$ and $D(k)$ is a square, possibly zero, then
+    \[
+        |b_u|<64\max(a,s)^7.
+    \]
+    The bound also applies when $P_k$ is reducible or the quartic $D$ has a repeated root.
+\end{proposition}
+\begin{proof}
+    The change from $t$ to $c/t$ gives the polynomial identity
+    \begin{equation}\label{eq:ratio-reciprocal}
+        -cX^3P_k(c/X)=X^3-FX^2-cEX-1.
+    \end{equation}
+    For a weighted pair the roots on the right are the conjugates of $c/t$. The identity holds for every $k$, so on the whole line~\eqref{eq:line} we take $(x,y,T,S)=(a,-cs,F,-cE)$ in~\eqref{eq:norm-traces}. The right-hand side becomes $c(s^3-as^2E+a^2sF+ca^3)=ce=n$ by~\eqref{eq:normline}, and~\eqref{eq:trace-discriminant} becomes $D(k)$ by~\eqref{eq:disc}. Thus~\eqref{eq:trace-square} holds with this substitution for every $k\in\Z$. From~\eqref{eq:trace-quadratic} we obtain
+    \begin{equation}\label{eq:ratio-trace-residue}
+        Q_{\mathrm{tr}}(F)\equiv 2ny^3=-2es^3\pmod{a^2}.
+    \end{equation}
+    Since $\gcd(a,s)=1$ and $a^2>2$, this residue is nonzero. If $D(k)=Z^2$ with $Z\in\Z$, the two integers $(as)^3Z\pm Q_{\mathrm{tr}}(F)$ are therefore nonzero. Their product is $H_1F+H_0$, and the larger absolute value is at least $|Q_{\mathrm{tr}}(F)|$. Hence $|Q_{\mathrm{tr}}(F)|\le |H_1F+H_0|$.
+
+    Write $M_0=\max(a,s)$ and $Q_{\mathrm{tr}}(X)=q_2X^2+q_1X+q_0$, where $q_2=a^4s^2$. The coefficient estimates in the proof of Lemma~\ref{lem:traces} give $|q_1|\le5M_0^6$, $|q_0|\le9M_0^6$ and $|H_0|\le96M_0^{12}$. The formula for $H_1$ in~\eqref{eq:trace-square} gives
+    \[
+        \frac{|H_1|}{q_2}
+        \le \frac{4(2s^3)(2a^3)(2M_0^3)}{a^2s}
+        =32as^2M_0^3\le32M_0^6.
+    \]
+    Using $q_2\ge1$ in the bound for $|Q_{\mathrm{tr}}(F)|$ gives $|F|^2\le37M_0^6|F|+105M_0^{12}$. Hence $|F|<40M_0^6$, since $40^2>37\cdot40+105$. By~\eqref{eq:old}, $b_u=3an+esF$, so $|b_u|<3M_0+40M_0^7<64M_0^7$.
+\end{proof}
+
+\begin{corollary}\label{cor:fixed}
+    Fix an integer $a\ge2$. As the integer $s>1$ and the cyclic cubic field vary, the solutions of $au+sv=1$ in nonrational units fall into finitely many classes up to simultaneous $\Q$-isomorphism. Representatives can be determined by a finite exact calculation. Here $s<a$ is allowed.
+\end{corollary}
+\begin{proof}
+    For each sign $n$, the weight $s>1$ divides the nonzero integer $|na^3-1|$. Retain the choices of $s$ and $e$ satisfying \eqref{eq:filters}. By \eqref{eq:old} and Proposition~\ref{prop:positive}, it suffices to test the integers $k$ in the interval
+    \[
+        |es^2k+esF_\ast+3an|<64\max(a,s)^7.
+    \]
+    Keep the cubics $P_k$ with positive square discriminant. Each is irreducible. Indeed, if one root were rational, the Galois group would fix that root and act by even permutations of the three distinct roots. All three would then be rational, yet the only possible rational roots of a monic integral cubic with constant term $\pm1$ are $1$ and $-1$.
+
+    Lemma~\ref{lem:ratio} reconstructs all the pairs. For fixed $s,n,e$, distinct integers $k$ give distinct coefficients $E$ in~\eqref{eq:line}, hence distinct minimal polynomials of $t$. A simultaneous $\Q$-isomorphism preserves $s=(1-au)/v$ and both norm signs, so varying these data cannot count a class twice.
+\end{proof}
+
+If we fix the gap $d=s-a\ge2$, the same divisibilities bound both weights.
+\begin{theorem}\label{thm:fixedgap}
+    Fix an integer $d\ge2$. Over all integers $a\ge2$ and all cyclic cubic fields $K$, the solutions of~\eqref{eq:weighted} with $s=a+d$ fall into finitely many simultaneous $\Q$-isomorphism classes. A finite search using only $d$ gives a representative of each class. If $b_u$ is the coefficient of $X$ in the minimal polynomial of $u$ over $\Q$, then
+    \[
+        2\le a\le d^3-d+1,\qquad s\le d^3+1,\qquad
+        |b_u|<64(d^3+1)^7.
+    \]
+\end{theorem}
+\begin{proof}
+    Substituting $s=a+d$ in the norm congruences~\eqref{eq:filters} gives
+    \begin{equation}\label{eq:gapfilters}
+        s\mid d^3n+1,\qquad a\mid d^3e-1,\qquad \gcd(a,d)=1.
+    \end{equation}
+    Since $d\ge2$, we have $s\le|d^3n+1|\le d^3+1$ and $a=s-d\le d^3-d+1$. Proposition~\ref{prop:positive} gives $|b_u|<64s^7\le64(d^3+1)^7$. For each surviving pair $(a,s)$ with $s=a+d$, the calculation in Corollary~\ref{cor:fixed} recovers the solutions from their ratios.
+\end{proof}
+
+The divisibilities in~\eqref{eq:gapfilters} remain valid for $d=1$, since they follow by substituting $s=a+d$ in~\eqref{eq:filters}. Now $s=a+1\ge3$, so $s\mid n+1$ forces $n=-1$ and gives no upper bound on $s$. For gap one we use $z=u+v$ to determine both units.
+
+\section{Consecutive weights}\label{sec:consecutive}
+The rational pair $(-1,1)$ satisfies $au+(a+1)v=1$ for every $a$. We now determine the seven nonrational classes of Theorem~\ref{thm:consecutive}. In every case, $\Nm(u)=-1$, and the minimal polynomial of $u$ is
+\[
+    f_u(X)=X^3-T_uX^2+b_uX+1,\qquad T_u=\Tr(u).
+\]
+Each row of Table~\ref{tab:consecutive} gives one class. As before, $e=\Nm(v)$ and $J=[\OK:R]$. Write $z=u+v$ and $\kappa=\Nm(z)$. Write $g_7(X)=X^3-X^2-2X+1$ and $g_9(X)=X^3-3X-1$. In a row with conductor $f$, take a root $\theta$ of $g_f$ and work in $\Q(\theta)$. The last column gives the coordinates $(z_0,z_1,z_2)$ of $z$ in the basis $(1,\theta,\theta^2)$.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{rrrrrrrl}
+        \toprule
+        $a$ & $e$  & $\kappa$ & $T_u$    & $b_u$   & $\mathfrak f_K$ & $J$  & $(z_0,z_1,z_2)$   \\
+        \midrule
+        2   & $-1$ & $-1$     & $-12$    & $-15$   & 7               & 1    & $(1,-1,-1)$       \\
+        2   & $-1$ & 1        & 24       & 3       & 9               & 1    & $(9,1,-3)$        \\
+        2   & 1    & 1        & 15       & 12      & 7               & 1    & $(5,1,-2)$        \\
+        2   & 1    & 9        & 159      & 84      & 9               & 57   & $(58,7,-20)$      \\
+        4   & 1    & $-3$     & $-303$   & $-72$   & 9               & 17   & $(10,23,-15)$     \\
+        4   & 1    & $-1$     & $-103$   & $-22$   & 7               & 1    & $(3,-4,-5)$       \\
+        13  & 1    & $-7$     & $-17839$ & $-1369$ & 7               & 1247 & $(171,-247,-308)$ \\
+        \bottomrule
+    \end{tabular}
+    \par\medskip
+    \caption{The seven classes for consecutive weights. In each row, $\Nm(u)=-1$, $J=[\OK:\Z[u,v]]$ and $z=z_0+z_1\theta+z_2\theta^2$.}
+    \label{tab:consecutive}
+\end{table}
+
+\subsection{Possible minimal polynomials of \texorpdfstring{$u+v$}{u+v}}\label{sec:consec-signs}
+The second divisibility in~\eqref{eq:gapfilters} gives $a\mid e-1$. Hence $e=1$ for $a\ge3$, and only $a=2$ permits $e=-1$.
+
+For fixed $a$ and $s=a+1$, the sum $z=u+v$ determines both units. Indeed,
+\begin{equation}\label{eq:consec-affine}
+    u=(a+1)z-1,\qquad v=1-az.
+\end{equation}
+For a nonrational pair, $z$ is therefore an algebraic integer of degree three. Write its minimal polynomial as $X^3-T_zX^2+b_zX-\kappa$, where $T_z=\Tr(z)$ and $\kappa=\Nm(z)\ne0$. Since $z$ generates the cyclic cubic field $K$, the product of the pairwise differences of its conjugates is a nonzero rational integer, as in the proof of Lemma~\ref{lem:ratio}. Its square is the discriminant of the minimal polynomial of $z$. For an indeterminate $X$, taking the product over the three conjugates of $z$ gives
+\begin{equation}\label{eq:consec-norm}
+    \Nm(1-Xz)=1-XT_z+X^2b_z-X^3\kappa.
+\end{equation}
+At $X=a+1$, equation~\eqref{eq:consec-affine} gives $1-(a+1)z=-u$, whose norm is $-\Nm(u)=1$ since $K$ has degree three. At $X=a$ the norm is $\Nm(v)=e$.
+
+First suppose $e=1$. The cubic $\Nm(1-Xz)-1$ has leading coefficient $-\kappa$ and vanishes at $0,a,a+1$, so it equals $-\kappa X(X-a)(X-a-1)$. Comparing coefficients in~\eqref{eq:consec-norm} gives $T_z=\Pi\kappa$ and $b_z=\Sigma\kappa$, where $\Pi=a(a+1)$ and $\Sigma=2a+1$. Thus $\Sigma^2=4\Pi+1$ and the minimal polynomial of $z$ is
+\begin{equation}\label{eq:consec-model}
+    \begin{aligned}
+        g_{a,\kappa}(X) & =X^3-\Pi\kappa X^2+\Sigma\kappa X-\kappa \\
+                        & =X^3-\kappa((a+1)X-1)(aX-1).
+    \end{aligned}
+\end{equation}
+For integers $a\ge2$ and $\kappa\ne0$, the cubic $g_{a,\kappa}$ is irreducible. A rational root would be a nonzero integer $b$. By~\eqref{eq:consec-model}, $((a+1)b-1)(ab-1)$ would divide $b^3$ and be coprime to $b$, which is impossible since $|(a+1)b-1|\ge2$ and $|ab-1|\ge1$. Thus every member with square discriminant defines a cyclic cubic field. For any root $z$ of such a cubic, \eqref{eq:consec-affine} gives units of norms $-1,1$ satisfying the weighted equation.
+
+Substituting the coefficients of~\eqref{eq:consec-model} into the cubic discriminant gives
+\[
+    \disc(g_{a,\kappa})=\kappa^2\bigl(\Pi^2(\Sigma^2-4\Pi)\kappa^2+\Sigma(18\Pi-4\Sigma^2)\kappa-27\bigr).
+\]
+Using $\Sigma^2=4\Pi+1$, we obtain
+\begin{equation}\label{eq:consec-disc}
+    \disc(g_{a,\kappa})=\kappa^2D_a(\kappa),\qquad
+    D_a(X)=\Pi^2X^2+2\Sigma(\Pi-2)X-27.
+\end{equation}
+For a weighted pair with $e=1$, the integer $\kappa=\Nm(z)$ agrees with the parameter in the proof of Lemma~\ref{lem:cube}. Indeed, take $(X,Y,\eta)=(a,a+1,-v/u)$ and write $T=\Tr(\eta)$ and $S=\Tr(\eta^{-1})$. Then $X-Y\eta=u^{-1}$ has norm $-1=(X-Y)^3$, and $S-T=\Nm(1-\eta)=\Nm(z/u)=-\kappa$. In the proof of Lemma~\ref{lem:cube}, the parameter is $(T-S)/(Y-X)$, which here equals $\kappa$.
+
+Since $\kappa\ne0$, the discriminant in~\eqref{eq:consec-disc} is a positive square if and only if $D_a(\kappa)$ is a positive square. Suppose $D_a(\kappa)=Z^2$ for a positive integer $Z$. Set $W_0=\Pi\kappa+\Sigma$. Since $\Pi$ is even and $\Sigma$ is odd, both $Z$ and $W_0$ are odd. Equation~\eqref{eq:consec-disc} gives $W_0^2-D_a(\kappa)=4\Sigma\kappa+\Sigma^2+27$. Using $\Sigma^2=4\Pi+1$, we obtain
+\[
+    (W_0\pm2)^2-D_a(\kappa)=4(\Pi\pm\Sigma)(1\pm\kappa)+32.
+\]
+If $\kappa\le-2$, the upper signs give a negative difference since $\Pi+\Sigma\ge11$, and the lower signs give a positive difference since $\Pi-\Sigma\ge1$. As $W_0\le-7$, the only odd square strictly between $(W_0+2)^2$ and $(W_0-2)^2$ is $W_0^2$. Hence $4\Sigma\kappa+\Sigma^2+27=0$. Since $\Sigma=2a+1\ge5$ divides $27$, only $\Sigma=9,27$ remain. Substitution gives $(a,\kappa)=(4,-3),(13,-7)$.
+
+If $\kappa\ge2$, then $D_a(\kappa)<W_0^2$, and
+\[
+    D_a(\kappa)-(W_0-4)^2=(8\Pi-4\Sigma)(\kappa-2)+12\Pi-44>0.
+\]
+Since $W_0>4$ and $Z,W_0$ are odd, $W_0-2$ is the only possible value of $Z$ strictly between $W_0-4$ and $W_0$. The identity for $(W_0-2)^2-D_a(\kappa)$ gives $(\Pi-\Sigma)(\kappa-1)=8$. As $a$ increases from $2$, the factor $a^2-a-1=\Pi-\Sigma$ takes the values $1,5$ and then values at least $11$. Hence $(a,\kappa)=(2,9)$.
+
+Finally, if $\kappa=\pm1$, write $W_1=\Pi+\kappa\Sigma-2$. Then $D_a(\kappa)=W_1^2-32$. Since $W_1\ge-1$ and $W_1^2=Z^2+32$, the integers $(W_1-Z)/2$ and $(W_1+Z)/2$ are positive. They have product $8$ and odd sum $W_1$, so they are $1$ and $8$. Thus $\Pi+\kappa\Sigma=11$, giving $(a,\kappa)=(2,1),(4,-1)$. For $e=1$, we conclude that
+\begin{equation}\label{eq:consec-positive-pairs}
+    (a,\kappa)\in\{(2,1),(2,9),(4,-3),(4,-1),(13,-7)\}.
+\end{equation}
+
+It remains to consider $e=-1$, which forces $a=2$. Here $u=3z-1$ and $v=1-2z$ both have norm $-1$. Equation~\eqref{eq:consec-norm} gives
+\[
+    T_z=3b_z-9\kappa=1+2b_z-4\kappa.
+\]
+Thus $b_z=5\kappa+1$ and $T_z=6\kappa+3$. The minimal polynomial $g^-_\kappa$ of $z$ has discriminant $D_-(\kappa)$, where
+\begin{equation}\label{eq:consec-negative}
+    g^-_\kappa(X)=X^3-(6\kappa+3)X^2+(5\kappa+1)X-\kappa,\qquad
+    D_-(X)=36X^4+4X^3+24X^2+12X+5.
+\end{equation}
+If $D_-(\kappa)=Z^2$, then $3\nmid \kappa$ since $D_-(\kappa)\equiv2\pmod3$ for $3\mid \kappa$. In particular, $W_-=18\kappa^2+\kappa+6$ is prime to $3$. Expanding gives
+\[
+    9D_-(\kappa)-W_-^2=-\kappa^2+96\kappa+9.
+\]
+For $|\kappa|\ge3$, the difference has absolute value at most $\kappa^2+96|\kappa|+9<36\kappa^2-2|\kappa|+11\le2W_- -1$, since $|\kappa|(35|\kappa|-98)+2>0$. Thus $(3Z)^2$ lies strictly between $(W_- -1)^2$ and $(W_-+1)^2$, so $W_-=3\abs{Z}$, contradicting $3\nmid W_-$. For even $\kappa$, we have $D_-(\kappa)\equiv5\pmod8$. Only $\kappa=-1,1$ remain, with discriminants $49,81$, respectively.
+
+\subsection{Representatives and indices of the joint orders}\label{sec:witnesses}
+The polynomials $g_7$ and $g_9$ defining the witnesses in Table~\ref{tab:consecutive} have constant term $\pm1$ and no root at $\pm1$, so both are irreducible. Their discriminants $7^2$ and $9^2$ show that the fields are cyclic. For $f\in\{7,9\}$, take a root $\theta$ of $g_f$ and set $K=\Q(\theta)$. The discriminant-index formula gives $[\OK:\Z[\theta]]\mathfrak f_K=f$. A smaller conductor would be $1$ or $3$, but $\Q$ and $\Q(\zeta_3)$ contain no cubic subfield. Thus $\mathfrak f_K=f$ and $\OK=\Z[\theta]$ in both cases. Since $(\Z/f\Z)^\times$ is cyclic of order six, $\Q(\zeta_f)$ has a unique cubic subfield.
+
+For each row of Table~\ref{tab:consecutive}, form $z=z_0+z_1\theta+z_2\theta^2$ and use~\eqref{eq:consec-affine} to recover $u,v$. Since $z_2\ne0$, $z$ has degree three. For $e=1$, write $f_z=g_{a,\kappa}$ as in~\eqref{eq:consec-model}. For $e=-1$, write $f_z=g^-_\kappa$ as in~\eqref{eq:consec-negative}. Reduction modulo $g_{\mathfrak f_K}$ shows that $f_z(z)=0$ and that $u,v$ have the required norms. Thus $f_z$ is the minimal polynomial of $z$. By~\eqref{eq:consec-affine},
+\[
+    f_u(X)=(a+1)^3 f_z\left(\frac{X+1}{a+1}\right).
+\]
+This gives the coefficients in Table~\ref{tab:consecutive}. Conversely, for any root $u$ of the listed $f_u$, take $K=\Q(u)$. Then $z=(u+1)/(a+1)$ is a root of $f_z$, so $v=1-az=(1-au)/(a+1)$ is a conjugate of the listed unit. Thus $(u,v)$ represents the same class.
+
+Since $z=u+v$, equation~\eqref{eq:consec-affine} gives $R=\Z[z]$. Thus $J=\sqrt{\disc(f_z)}/\mathfrak f_K$. Equivalently, $J$ is the absolute determinant of the coordinate columns of $1,z,z^2$ in the basis $(1,\theta,\theta^2)$. For example, the row $(a,\kappa)=(4,-3)$ has $D_4(-3)=51^2$. By~\eqref{eq:consec-disc}, $\sqrt{\disc(f_z)}=3\cdot51$, so $J=3\cdot51/9=17$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:consecutive}]
+    The first divisibility in~\eqref{eq:gapfilters} gives $a+1\mid n+1$, so $n=-1$ since $a+1\ge3$. Section~\ref{sec:consec-signs} leaves five possible pairs $(a,\kappa)$ for $e=1$ and two for $e=-1$. The units constructed from Table~\ref{tab:consecutive} realize all seven. For fixed $a$, equation~\eqref{eq:consec-affine} recovers both units from $z$, so the three roots of each minimal polynomial give one simultaneous $\Q$-isomorphism class. The triple $(a,e,\kappa)$ is determined by the ordered pair, since $a=(1-v)/z$, $e=\Nm(v)$ and $\kappa=\Nm(z)$. These triples distinguish the seven rows. Four have $a=2$, two have $a=4$ and one has $a=13$.
+\end{proof}
+
+Each of the seven classes is one Galois orbit of three ordered pairs in a fixed model of its field. Summing over all $a\ge2$, we obtain twelve nonrational ordered pairs in the field of conductor $7$ and nine in the field of conductor $9$.
+
+\begin{remark}\label{rem:hoshi}
+    To check~\eqref{eq:consec-positive-pairs} against Hoshi's list, write $Z=\sqrt{D_a(\kappa)}>0$ and $m=(Z-\Pi\kappa-3)/2$. Since $Z$ is odd and $\Pi$ is even, $m$ is an integer. For $\kappa<0$ we have $Z>\Pi\kappa$. For $\kappa>0$, equation~\eqref{eq:consec-disc} gives $Z^2-(\Pi\kappa)^2=2\Sigma(\Pi-2)\kappa-27\ge13$. Thus $Z-\Pi\kappa\ge1$ in both cases and $m\ge-1$. Substituting $Z=\Pi\kappa+2m+3$ in~\eqref{eq:consec-disc} gives $\kappa F_m(a,1)=m^2+3m+9$. Hoshi~\cite[Theorem~1.5 and Table~1]{hoshi} lists the nontrivial solutions for positive divisors of $m^2+3m+9$. Since $F_m(-a,-1)=-F_m(a,1)$, use $(a,1)$ for $\kappa>0$ and $(-a,-1)$ for $\kappa<0$. Of the eight entries of these two forms with $a\ge2$, the condition $\Pi\kappa+2m+3>0$ retains $m=-1,0,54,12,1259$, giving the five pairs in~\eqref{eq:consec-positive-pairs} in the order shown.
+\end{remark}
+
+For $e=1$ and $\kappa=\pm1$, substituting $z=\kappa/X$ in~\eqref{eq:consec-model} gives the minimal polynomial $X(X-a\kappa)(X-(a+1)\kappa)-1$ of $\kappa/z$. For $(a,\kappa)=(2,1)$ and $(4,-1)$ we obtain $X(X-2)(X-3)-1$ and $X(X+4)(X+5)-1$, respectively. Komatsu~\cite[Corollary~3.3 and Proposition~3.4]{komatsu} lists both polynomials and identifies their splitting field as the field of conductor $7$.
+
+Fix $a\ge2$. For each nonzero integer $\kappa$, take a root $z$ of $g_{a,\kappa}$ in~\eqref{eq:consec-model} and define $u,v$ by~\eqref{eq:consec-affine}. We no longer require $\Q(z)$ to be cyclic. In David and Shapira~\cite[Theorem~1.2]{DavidShapira2018}, take the initial cubic $X^3$, the two linear factors $(a+1)X-1$ and $aX-1$, and the parameter $-\kappa$. The linear factors have distinct positive leading coefficients and distinct roots. For $b=a,a+1$, the scaled value of the initial cubic at $1/b$ is $b^3(1/b)^3=1$. Thus for sufficiently large $|\kappa|$, the units $u$ and $-v$ form a system of fundamental units of $\Z[z]$.
+
+\subsection{Unit groups of the three proper joint orders}\label{sec:consecutive-units}
+The preceding result concerns sufficiently large $|\kappa|$ for each fixed $a$. For the three proper joint orders in Table~\ref{tab:consecutive}, with additive indices $J=57,17,1247$, we determine the unit groups directly.
+
+\begin{proposition}\label{prop:consecutive-generation}
+    Suppose $(u,v)$ is one of the pairs in Theorem~\ref{thm:consecutive} and $R\subsetneq\OK$. Then $R^\times=\gp{-1,u,v}$.
+\end{proposition}
+\begin{proof}
+    Write $\Gamma=\gp{-1,u,v}=\gp{-1,t,at+s}$. We first compute $I=[\OK^\times:\Gamma]$ in a basis of fundamental units of $\OK$. To compare $I$ with $[\OK^\times:R^\times]$, we use primes at which two distinct evaluations agree on $R$.
+
+    Take $z$ as in Table~\ref{tab:consecutive}, with $\theta$ a root of $g_{\mathfrak f_K}$. Use $\omega=\theta+1$ in the field of conductor $9$ and $\omega=\theta-1$ in the field of conductor $7$. Since $g_9(X)=F_0(X,1)$ and $g_7(X)=-F_{-1}(-X,1)$, we apply Thomas~\cite[Theorem~(3.10)]{thomas1979} to $\theta$ for conductor $9$ and to $-\theta$ for conductor $7$. In both cases, $\theta,\omega$ form a basis of $\OK^\times$ modulo $\{\pm1\}$.
+
+    For $w\in\OK^\times$, write $\mathbf e(w)=(i_1,i_2)$ when $w=\pm\theta^{i_1}\omega^{i_2}$. Substituting the exponents in Table~\ref{tab:unit-indices} and reducing in the power basis verifies the identities for $u=(a+1)z-1$ and $v=1-az$ up to sign. The absolute determinant of each pair of vectors is $I$.
+
+    For each rational prime $\varpi$ in Table~\ref{tab:unit-indices}, let $\xi,\xi'$ be the two indicated roots of $g_{\mathfrak f_K}$ in $\mathbb F_{\varpi}$. Write $w(\xi)$ for the image of $w\in\OK=\Z[\theta]$ under $\theta\mapsto\xi$, and define $w(\xi')$ likewise. Since $\xi\ne\xi'$, the two evaluations agree on $z$ precisely when $z_1+z_2(\xi+\xi')=0$ in $\mathbb F_{\varpi}$. Table~\ref{tab:unit-indices} gives their common value in each case, so the evaluations agree on $R=\Z[z]$. Each evaluation takes a unit to a nonzero element, since it also evaluates the inverse. Thus $\rho_{\varpi}(w)=w(\xi)/w(\xi')$ defines a homomorphism from $\OK^\times$ to $\mathbb F_{\varpi}^\times$ that is trivial on $R^\times$. The last column gives the multiplicative order $o_{\varpi}$ of $\rho_{\varpi}(\theta)=\xi/\xi'$.
+
+    \begin{table}[htbp]
+        \centering
+        \setlength{\tabcolsep}{4pt}
+        \begin{tabular}{ccccrcrrr}
+            \toprule
+            $(a,\kappa)$ & $\mathbf e(u)$ & $\mathbf e(v)$ & $I$  & $\varpi$ & $(\xi,\xi')$ & $z(\xi)=z(\xi')$ & $\xi/\xi'$ & $o_{\varpi}$ \\
+            \midrule
+            $(2,9)$      & $(-6,3)$       & $(-4,-1)$      & $18$ & $19$     & $(10,16)$    & $9$              & $3$        & $18$         \\
+            $(4,-3)$     & $(6,-5)$       & $(4,-6)$       & $16$ & $17$     & $(4,10)$     & $15$             & $14$       & $16$         \\
+            $(13,-7)$    & $(14,-7)$      & $(12,-12)$     & $84$ & $29$     & $(11,22)$    & $3$              & $15$       & $28$         \\
+                         &                &                &      & $43$     & $(28,35)$    & $22$             & $18$       & $42$         \\
+            \bottomrule
+        \end{tabular}
+        \par\medskip
+        \caption{Unit exponents and reductions modulo $\varpi$ for the three proper joint orders. The last two rows concern the same pair.}
+        \label{tab:unit-indices}
+    \end{table}
+
+    For example, modulo $43$, we have $18^{21}=-1$, $18^{14}=6$ and $18^6=-2$, so $18$ has order $42$. In the first two cases, $\rho_{\varpi}(\theta)$ has order $I$. In the last case, the image of $\theta$ under $(\rho_{29},\rho_{43})$ has order $\operatorname{lcm}(28,42)=84=I$.
+
+    In the three cases the maps $\rho_{19}$, $\rho_{17}$ and $(\rho_{29},\rho_{43})$, respectively, factor through $\OK^\times/R^\times$. Hence the order $I$ of the image of $\theta$ divides $[\OK^\times:R^\times]$. Conversely, $\Gamma\subseteq R^\times$ gives
+    \[
+        I=[\OK^\times:R^\times]\,[R^\times:\Gamma].
+    \]
+    Thus $[R^\times:\Gamma]=1$, as required.
+\end{proof}
+
+\section{Two classifications for \texorpdfstring{$\abs{\Nm(x-y\alpha)}=1$}{|N(x-yα)| = 1}}\label{sec:twists}
+We return to~\eqref{eq:twisted} with $h\ge0$. As in Section~\ref{sec:correspondence}, we normalize to $0<x<|y|$ and identify conjugate twists at fixed $h,x,y$. We count different parameters $h$ separately.
+
+Hilgart and Ziegler use the exponents $p-q$ and $-q$, since $\alpha=\lambda^{p-q}((\lambda\mu)^{-1})^{-q}$. Fix $\varepsilon>0$. For solutions of~\eqref{eq:twisted} with $|y|\ge2$ and $q(p-q)\ne0$, Hilgart and Ziegler~\cite[Theorem~1.1]{hilgartzieglerfirst} bound $h,|p|,|q|,|x|,|y|$ by a computable constant depending only on $\varepsilon$ when $h\ge3$ and
+\[
+    \min\{|2p-q|,|p+q|,|p-2q|\}>\varepsilon\max\{|p-q|,|q|\}>2.
+\]
+In Part~II~\cite[Theorem~1.2]{hilgartziegler2025}, they fix $0<\varepsilon<1/2$ and exclude solutions with $|y|\ge2$ and $q(p-q)\ne0$ when $\max\{|p-q|,|q|\}\le h^{1/2-\varepsilon}$ and $h$ exceeds a bound computable from $\varepsilon$.
+
+We impose no further restriction on the exponents in either classification. In the first we assume $r\le3$. In the second we assume that $\Z[\alpha]$ is stable under conjugation.
+
+\subsection{A small coordinate or a small gap}
+Theorem~\ref{thm:consecutive} supplies the bound missing from the divisibility argument when $s-a=1$. Together with Komatsu's bound at $a=1$, this gives a sharper version of~\eqref{eq:coordinates}.
+
+\begin{corollary}\label{cor:unit-bound}
+    Every solution of~\eqref{eq:twisted} with $h\ge0$ satisfies
+    \[
+        s\le\max\{22,1+r^3\},\qquad
+        \nu\log\max\{2,h+1\}\le14\log(2s).
+    \]
+    For each fixed $r$, and hence for each fixed $a$ or $s-a$, all solutions can be found by a finite search.
+\end{corollary}
+\begin{proof}
+    We have $r\ge1$, so the second inequality follows from~\eqref{eq:height}. Take the weighted pair $(u,v)$ associated to the normalized solution by Proposition~\ref{prop:twist-order}. If $a=1$, then $s=v^{-1}-u/v$ is a difference of units, and Komatsu~\cite[Corollary~5.2]{komatsu} gives $s\le22$. We may therefore assume $a>1$. Now~\eqref{eq:filters} gives $s\le a^3+1$. If $s-a\ge2$, Theorem~\ref{thm:fixedgap} gives $s\le(s-a)^3+1$. If $s-a=1$, Theorem~\ref{thm:consecutive} gives $s\le14$. This proves the first inequality.
+
+    Fixing either $a$ or $s-a$ bounds $r$, and the first inequality then bounds $s$. Since $\nu\ge1$ and $4\nu^2\ge3\max\{p^2,q^2\}$, the second gives
+    \[
+        h+1\le(2s)^{14},\qquad
+        \max\{|p|,|q|\}\le\frac{28\log(2s)}{\sqrt3\log 2}.
+    \]
+    This gives a finite range for $h,p,q,x,y$. Each remaining norm can be evaluated in $\Z[X]/(F_{h-1}(X,1))$.
+\end{proof}
+
+For $r\le3$, Proposition~\ref{prop:twist-order} allows us to dispense with a search over exponents. The case $a=1$ is covered by Komatsu, and Theorem~\ref{thm:consecutive} gives the consecutive pairs with $a>1$. It remains to find the weighted pairs for which $a>1$, $s-a>1$ and at least one of these integers is at most three.
+
+For these weights, we can restrict the parameter $k$ in~\eqref{eq:line} more closely than in Corollary~\ref{cor:fixed}. On each coefficient line we find a positive lower bound for the distance from the quadratic approximation to the nearest integer, valid for every integer $k$.
+
+Assume that $D(X)\in\Z[X]$ is a quartic with leading coefficient $A^2$, where $A\in\Z_{>0}$. Match its three highest coefficients to write uniquely
+\begin{equation}\label{eq:Q}
+    Q(X)=AX^2+LX+C_Q,\qquad D(X)-Q(X)^2=R_1X+R_0,
+\end{equation}
+with $L,C_Q,R_1,R_0\in\Q$. Here $\operatorname{den}(b)$ denotes the positive denominator of a rational number $b$ in lowest terms. Define
+\[
+    \begin{gathered}
+        q_Q=\operatorname{lcm}(\operatorname{den}L,\operatorname{den}C_Q),\qquad g_Q=\gcd(q_Q,q_Q L),\\
+        r_0\equiv q_Q C_Q\pmod{g_Q},\qquad 0\le r_0<g_Q.
+    \end{gathered}
+\]
+Set $m_Q=\min(r_0,g_Q-r_0)$.
+
+\begin{lemma}\label{lem:gap}
+    With $D,Q$ as in~\eqref{eq:Q}, suppose $m_Q>0$ and write $\delta=m_Q/q_Q$. Then $|Q(k)-Z|\ge\delta$ for all integers $k,Z$. Consequently, $D(k)$ cannot be a square when
+    \begin{equation}\label{eq:exclude}
+        Q(k)\ge\delta,\qquad 2\delta Q(k)-\delta^2>|R_1k+R_0|.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    Since $A$ is an integer, $q_Q Q(k)-q_Q Z\equiv q_Q C_Q\pmod{g_Q}$. Every integer in this congruence class has absolute value at least $m_Q$. Dividing by $q_Q$ gives the claimed lower bound for $|Q(k)-Z|$.
+
+    If $Q(k)\ge\delta$ and $Z\ge0$ is an integer, then $Z\le Q(k)-\delta$ or $Z\ge Q(k)+\delta$. Squaring gives $|Z^2-Q(k)^2|\ge 2\delta Q(k)-\delta^2$, so~\eqref{eq:exclude} precludes $D(k)=Z^2$.
+\end{proof}
+
+For $a,s>1$ and signs satisfying~\eqref{eq:filters}, take $x=a$ and $y=-cs$ as in Proposition~\ref{prop:positive}. By~\eqref{eq:trace-square}, subtracting the square of $Q_{\mathrm{tr}}(F_\ast+sk)/(as)^3$ from $D(k)$ leaves a polynomial of degree at most one in $k$. The quadratic has leading coefficient $as$, so uniqueness in~\eqref{eq:Q} gives
+\[
+    Q(k)=\frac{Q_{\mathrm{tr}}(F_\ast+sk)}{(as)^3}.
+\]
+By~\eqref{eq:ratio-trace-residue}, the numerator is nonzero modulo $a^2$, so $Q(k)$ is nonintegral for every integer $k$. Thus $q_Q Lk+q_Q C_Q\equiv0\pmod{q_Q}$ has no solution, giving $g_Q\nmid q_Q C_Q$ and $m_Q>0$.
+
+\begin{proposition}\label{prop:small-weights}
+    Suppose that $a>1$, $s>a+1$ and either $a\le3$ or $s-a\le3$. Table~\ref{tab:small-weights} gives all classes of solutions of~\eqref{eq:weighted}. Each $k$ in the last column gives one class, with ratio polynomial $P_k$ defined by~\eqref{eq:P} and~\eqref{eq:line}. The columns $\delta$ and $B$ are used in the proof to restrict the search to $|k|<B$.
+    Among pairs with $a>1$, the unique class at gap two has weights $(7,9)$ and joint order equal to the maximal order in the field of conductor $19$. No such pair has gap three. Counting all $s>a$, including $s=a+1$, gives ten classes for $a=2$ and four for $a=3$.
+\end{proposition}
+
+\begin{table}[htbp]
+    \centering
+    \(\begin{array}{rrrrrrrrl}
+        \toprule
+        a & s  & n  & e  & E_\ast & F_\ast & \delta      & B    & k           \\
+        \midrule
+        2 & 7  & 1  & -1 & 0      & -12    & 57/1372     & 106  & 1,3         \\
+        2 & 7  & 1  & 1  & 1      & -9     & 41/1372     & 136  & 0           \\
+        2 & 9  & -1 & -1 & 1      & -16    & 89/2916     & 138  & -2,2,4      \\
+        2 & 9  & -1 & 1  & 0      & -20    & 73/2916     & 171  & \varnothing \\
+        3 & 7  & -1 & 1  & 0      & -5     & 191/9261    & 83   & 2           \\
+        3 & 13 & 1  & 1  & 0      & -19    & 115/59319   & 1535 & -2,3        \\
+        3 & 14 & -1 & -1 & 0      & -22    & 757/37044   & 153  & 3           \\
+        3 & 26 & 1  & -1 & 0      & -75    & 703/237276  & 2040 & \varnothing \\
+        3 & 28 & -1 & 1  & 0      & -87    & 757/296352  & 2365 & \varnothing \\
+        4 & 7  & 1  & -1 & 2      & 1      & 279/10976   & 43   & \varnothing \\
+        7 & 9  & 1  & 1  & 5      & 4      & 1825/250047 & 29   & -1          \\
+        \bottomrule
+    \end{array}\)
+    \par\medskip
+    \caption{Weighted unit equations with $a>1$, $s-a>1$ and $\min\{a,s-a\}\le3$. Each value of $k$ in the last column gives one class.}
+    \label{tab:small-weights}
+\end{table}
+
+\begin{proof}
+    For $a=2$, the larger weight divides $7$ or $9$, and for $a=3$, it divides $26$ or $28$. Keeping $s>a+1$ and applying the other congruence in~\eqref{eq:filters} gives the first nine rows of Table~\ref{tab:small-weights}. At gap two, \eqref{eq:gapfilters} gives $s\mid7$ or $s\mid9$. Since $a=s-2>1$, only $s=7,9$ are possible, and $a\mid8e-1$ leaves $(a,s,n,e)=(7,9,1,1)$. At gap three, $s\mid26$ or $s\mid28$, so $s\in\{7,13,14,26,28\}$. Now $a=s-3$ must divide $27e-1$, leaving only $(4,7,1,-1)$.
+
+    To check the last three columns, write the quartic in~\eqref{eq:disc} as $D(X)=\sum_{i=0}^4 \Delta_i X^i$. Comparing coefficients in~\eqref{eq:Q} with $A=as$ gives
+    \[
+        2asL=\Delta_3,\qquad 2asC_Q=\Delta_2-L^2,\qquad
+        R_1=\Delta_1-2LC_Q,\qquad R_0=\Delta_0-C_Q^2.
+    \]
+    Lemma~\ref{lem:gap} gives the lower bounds $\delta$ in Table~\ref{tab:small-weights}. In each row,
+    \[
+        2\delta as B^2>(2\delta |L|+|R_1|)B+2\delta |C_Q|+\delta^2+|R_0|.
+    \]
+    After division by $B^2$, the right-hand side decreases with $B$. Replacing $B$ by any $|k|\ge B$ and applying the triangle inequality gives $2\delta Q(k)-\delta^2>|R_1k+R_0|$. Hence $Q(k)>0$, and the distance bound with $Z=0$ gives $Q(k)\ge\delta$. By~\eqref{eq:exclude}, $D(k)$ cannot be a square in this range.
+
+    The eleven ranges $-B<k<B$ contain $13\,587$ integers in all, counting each row separately. We retain $k$ when $D(k)>0$ and $\lfloor\sqrt{D(k)}\rfloor^2=D(k)$. For the eleven surviving values we also check $P_k(1)P_k(-1)\ne0$, although irreducibility follows from the proof of Corollary~\ref{cor:fixed}. Alternatively, testing for squares modulo $8$, $9$ and each prime from $5$ through $53$ leaves just the indicated values, which one can then check in $\Z$. Lemma~\ref{lem:ratio} recovers the pairs.
+
+    In the last row of Table~\ref{tab:small-weights}, the ratio polynomial is $X^3-2X^2-5X-1$. Its discriminant is $19^2$, so~\eqref{eq:order-conductor} applied to $R=\Z[t]$ gives $\mathfrak f_K J=19$. Since a cubic field cannot have conductor one, $J=1$. Finally, Theorem~\ref{thm:consecutive} adds four classes for $a=2$ and none for $a=3$.
+\end{proof}
+
+For each weighted pair with $1\le a<s$ and $r\le3$, set $\eta=c/t$. By Proposition~\ref{prop:twist-order}, the pair gives one normalized twist class for every $h$ such that $\Z[\eta]$ embeds in $A_h$. Thus counting weighted classes alone need not give the number of twist classes. For example, at $(x,y)=(2,3)$, the weighted class for which $\eta$ has minimal polynomial~\eqref{eq:two-parameters} occurs at both $h=1$ and $h=4$.
+
+In Table~\ref{tab:twists}, write $T_\alpha=\Tr(\alpha)$ and $S_\alpha=\Tr(\alpha^{-1})$, so the minimal polynomial of $\alpha$ is $X^3-T_\alpha X^2+S_\alpha X-1$. As before, $j=\sqrt{\disc(\Z[\alpha])}$. Each coordinate pair in a row gives one class.
+
+\begin{theorem}\label{thm:twist-list}
+    Table~\ref{tab:twists} gives one representative of each normalized class of solutions of~\eqref{eq:twisted} with $h\ge0$ and $r\le3$. There are $47$ classes, of which $24$ satisfy $pq(p-q)\ne0$. The numbers of classes for $r=1,2,3$ are $36,7,4$, respectively. For the gaps $s-a=1,2,3$, the corresponding numbers are $18,7,2$.
+
+    Among these classes, exactly four satisfy $2\le x<|y|\le x+3$ and $pq(p-q)\ne0$. Representatives $(x,y,h,p,q)$ are
+    \[
+        (2,-3,0,1,-1),\quad (2,3,1,-2,2),\quad
+        (4,5,1,1,-2),\quad (13,14,0,5,-2).
+    \]
+    All four have $|y|=x+1$ and $\Nm(x-y\alpha)=-1$.
+\end{theorem}
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{0.95}
+    \(\begin{array}{rrrrrrll}
+        \toprule
+        h & p  & q  & T_\alpha & S_\alpha & j    & \text{Norm }1         & \text{Norm }-1 \\
+        \midrule
+        0 & -5 & 0  & -57      & -16      & 1267 & (1,3),(1,-19)         &                \\
+        0 & -3 & 0  & -11      & -4       & 91   &                       & (1,2)          \\
+        0 & -2 & 0  & 6        & 5        & 7    & (1,2),(1,3)           & (2,3)          \\
+        0 & -1 & 0  & -2       & -1       & 7    & (1,-2)                & (4,5)          \\
+        0 & 1  & 0  & -1       & -2       & 7    &                       & (1,-2)         \\
+        0 & 2  & 0  & 5        & 6        & 7    & (1,5)                 &                \\
+        0 & -1 & 1  & -4       & 3        & 7    & (1,4)                 &                \\
+        0 & 1  & -3 & 20       & -9       & 7    & (1,-4),(1,-5),(3,-13) & (2,-9),(3,-14) \\
+        0 & 1  & -2 & -9       & -1       & 56   & (2,-7)                &                \\
+        0 & 1  & -1 & 3        & -4       & 7    & (1,-3)                & (1,-2),(2,-3)  \\
+        0 & 2  & -6 & 418      & 41       & 1267 & (1,19),(1,22)         &                \\
+        0 & 2  & -2 & 17       & 10       & 91   &                       & (1,2)          \\
+        0 & 3  & -3 & 66       & -25      & 1267 & (1,-3),(1,-22)        &                \\
+        0 & 5  & -2 & -95      & -88      & 8729 &                       & (13,14)        \\
+        \midrule
+        1 & -2 & 0  & 9        & 6        & 9    & (1,3),(2,7)           & (1,2),(3,7)    \\
+        1 & -1 & 0  & -3       & 0        & 9    &                       & (1,2),(2,-3)   \\
+        1 & 1  & 0  & 0        & -3       & 9    & (1,-3)                &                \\
+        1 & -3 & 1  & -45      & 6        & 657  & (3,-13)               &                \\
+        1 & -2 & 2  & 30       & 21       & 513  &                       & (2,3)          \\
+        1 & 1  & -2 & -12      & -9       & 153  &                       & (4,5)          \\
+        \midrule
+        2 & -2 & 0  & 14       & 9        & 65   & (1,2),(1,7)           &                \\
+        2 & -2 & 1  & 35       & -12      & 65   & (1,-5),(1,-7)         &                \\
+        2 & -1 & 1  & -10      & 3        & 65   & (1,-2),(1,5)          &                \\
+        \midrule
+        3 & -1 & 0  & -5       & 2        & 19   & (2,7),(7,-9)          &                \\
+        3 & 1  & 0  & 2        & -5       & 19   &                       & (2,-9)         \\
+        4 & -2 & 0  & 30       & 21       & 513  &                       & (2,3)          \\
+        5 & -1 & 1  & -34      & 3        & 407  &                       & (2,-9)         \\
+        \bottomrule
+    \end{array}\)
+    \par\medskip
+    \caption{Solutions of $\abs{\Nm(x-y\alpha)}=1$ with $r\le3$. Each pair $(x,y)$ is listed under its signed norm.}
+    \label{tab:twists}
+\end{table}
+
+\begin{proof}
+    We first verify the entries of Table~\ref{tab:twists}. We then show that every weighted class with $r\le3$ occurs in the table and that only one of them occurs at two different parameters. To reduce the listed powers in the basis $(1,\lambda,\lambda^2)$, use $F_{h-1}(\lambda,1)=0$ and
+    \[
+        \mu=-1-\lambda^{-1},\qquad
+        w^{-1}=w^2-(h-1)w-(h+2)\quad(w\in\{\lambda,\mu\}).
+    \]
+    Taking traces gives the fourth and fifth columns of the table. Substituting these traces in~\eqref{eq:trace-discriminant} gives $j$ as the positive square root of the discriminant. We check the last two columns by~\eqref{eq:norm-traces}, which here reads
+    \[
+        \Nm(x-y\alpha)=x^3-T_\alpha x^2y+S_\alpha xy^2-y^3.
+    \]
+    For example, at $h=1$, we have $\lambda^3=3\lambda+1$. For $(p,q)=(-3,1)$, reduction gives $\alpha=-49-6\lambda+17\lambda^2$, with $T_\alpha=-45$ and $S_\alpha=6$. At $(x,y)=(3,-13)$, the norm is $27-5265+3042+2197=1$.
+
+    We next check that every weighted class with $r\le3$ occurs. For $a>1$, Theorem~\ref{thm:consecutive} and Proposition~\ref{prop:small-weights} give $7+11=18$ classes. By~\eqref{eq:ratio-reciprocal}, $T_\alpha=F$ and $S_\alpha=-cE$. Thus $(x,y,T_\alpha,S_\alpha)$ determines the weights, the signs $c=-\epsilon_y$, $n=\Nm(x-y\alpha)$ and $e=cn$, and the ratio polynomial~\eqref{eq:P}. These data determine the weighted class by Lemma~\ref{lem:ratio}. Conversely, the class determines the quadruple by~\eqref{eq:twist-return}. Among the $19$ entries of Table~\ref{tab:twists} with $x>1$, only $(2,3,30,21)$ occurs twice, at $h=1,4$. Thus all $18$ classes occur.
+
+    For $x=1$, recall that $\epsilon_y=y/s$ and take $w=-u/v=\epsilon_y/\alpha$. Then $w-s=-v^{-1}$. Conversely, suppose that $w-s$ and $w$ are nonrational units. Then $v=-1/(w-s)$ and $u=w/(w-s)$ are units satisfying $u+sv=1$ and $-u/v=w$. Since $t=-w$, we have $c=-\Nm(w)$. Set $\epsilon_y=\Nm(w)$, $y=\epsilon_y s$ and $\eta=\epsilon_y/w=c/t$. Then $\Nm(\eta)=1$ and $1-y\eta=(w-s)/w=u^{-1}$.
+
+    For fixed $K$ and $s>1$, Komatsu~\cite[Theorem~5.1]{komatsu} lists the ordered pairs $(w-s,w)$ as a union of $b$ sets of six pairs each. Since $w$ generates $K$, each orbit under simultaneous conjugation has three elements. Hence there are at most $6b/3=2b$ classes, giving Table~\ref{tab:difference-bounds}. The unlisted cases are empty.
+
+    \begin{table}[htbp]
+        \centering
+        \(\begin{array}{crrrrrrr}
+            \toprule
+            \mathfrak f_K\backslash s & 2 & 3 & 4 & 5 & 7 & 19 & 22 \\
+            \midrule
+            7                         & 6 & 4 & 2 & 2 & 0 & 2  & 2  \\
+            9                         & 2 & 2 & 0 & 0 & 0 & 0  & 0  \\
+            13                        & 2 & 0 & 0 & 2 & 2 & 0  & 0  \\
+            \bottomrule
+        \end{array}\)
+        \par\medskip
+        \caption{Upper bounds for the number of classes of unit pairs $(w-s,w)$, by conductor and difference $s>1$.}
+        \label{tab:difference-bounds}
+    \end{table}
+
+    At $h=0,1,2$ the conductors are $7,9,13$, respectively, since $\mathfrak f_K$ divides $h^2+h+7$ and cannot be $1$ or $3$. For each such conductor $f$, the group $(\Z/f\Z)^\times$ is cyclic of order $6$, $6$ or $12$, so $\Q(\zeta_f)$ has a unique cubic subfield. For fixed $f,s$, the triples $(y,T_\alpha,S_\alpha)$ in Table~\ref{tab:twists} with $x=1$ are distinct. For each entry, $\alpha$ is the image of $\eta=\Nm(w)/w$ under an embedding of $\Z[\eta]$ in $A_h$. Conjugate values of $w$ give the same triple, since $y=s\Nm(w)$ and the two traces are unchanged by the embedding. The entries therefore attain every bound in Table~\ref{tab:difference-bounds}, giving $28$ classes with $x=1$.
+
+    We have now accounted for $28+18=46$ weighted classes. Each occurs for one of $h=0,1,2,3,5$, with conductor $7,9,13,19,37$, respectively. We must still exclude any further occurrences beyond those in Table~\ref{tab:twists}.
+
+    The four sets of repeated parameters in~\eqref{eq:repeated-parameters} come from Okazaki's classification, proved by Hoshi~\cite[Theorem~1.4]{hoshi}. The parameter $h=5$ occurs alone. By~\eqref{eq:twist-index}, an additional parameter must satisfy $h^2+h+7\mid j$. At conductor $7$, none of the values of $j$ in Table~\ref{tab:twists} is divisible by $49$ or $189$, and all are less than $1588867$. At conductor $9$, only $513$ is divisible by $27$, and all four values are less than $3087$. At conductors $13$ and $19$, the next values of $h^2+h+7$ are $4563$ and $5714497$, exceeding $j=65$ and $j=19$, respectively.
+
+    Only $h=4$ with $j=513$ remains. Since $\lambda^{-2}\mu^2$ at $h=1$ and $\lambda^{-2}$ at $h=4$ have the same minimal polynomial~\eqref{eq:two-parameters}, sending the first twist to the second embeds the joint order for $(x,y)=(2,3)$ in $A_4$. The indices $[A_h:\Z[\alpha]]$ are $513/9=57$ and $513/27=19$, respectively. By Proposition~\ref{prop:twist-order}, each weighted class gives one twist class per admissible parameter, hence $46+1=47$ in all. Counting the coordinate pairs in Table~\ref{tab:twists} gives the stated numbers.
+
+    Suppose $2\le x<|y|\le x+3$, so that $r\le3$. Proposition~\ref{prop:small-weights} excludes gap three. At gap two, the only entry in Table~\ref{tab:twists} in this range is $(x,y)=(7,-9)$ at $h=3$, with $\alpha=\lambda^{-1}$. At gap one, the seven weighted classes of Theorem~\ref{thm:consecutive} give eight entries, since one class at $(2,3)$ occurs for two parameters. Of these eight, exactly the four representatives in the statement satisfy $pq(p-q)\ne0$. For $s=x+1\ge3$, \eqref{eq:norm-divisors} gives $n\equiv x^3\equiv-1\pmod{s}$. Since $n=\pm1$, we have $n=-1$.
+\end{proof}
+
+For solutions of~\eqref{eq:twisted} with $r\le3$ and $h\ge0$, the sharp bounds are
+\[
+    h\le5,\qquad \max\{|p|,|q|,|p-q|\}\le8,\qquad s\le22.
+\]
+The middle expression is unchanged by conjugation and inversion. The last row of Table~\ref{tab:twists} attains the first bound. The class with $(x,y,h,p,q)=(1,22,0,2,-6)$ attains the other two.
+
+Suppose a normalized solution of~\eqref{eq:twisted} has $h\ge0$, $x\ge2$ and $|y|=x+1$. Write $R=\Z[\alpha]$ and $\beta=x-y\alpha$. By Proposition~\ref{prop:twist-order}, $R$ is the joint order of the associated weighted pair $(u,v)$, which satisfies $xu+(x+1)v=1$. In~\eqref{eq:pair-from-twist} we have $u=\beta^{-1}$ and $v=-\epsilon_y\alpha u$, where $\epsilon_y=y/s=\pm1$. Hence $\gp{-1,u,v}=\gp{-1,\alpha,\beta}$. If $R\subsetneq\OK$, Proposition~\ref{prop:consecutive-generation} gives $R^\times=\gp{-1,\alpha,\beta}$.
+
+\subsection{Twists generating orders stable under conjugation}\label{sec:trace}
+We drop the condition $r\le3$, assume that $\Z[\alpha]$ is stable under conjugation, and return to Lemma~\ref{lem:invariant-units}. For a root of $F_m(X,1)$ or its inverse, the norm equation reduces to the ordinary simplest cubic Thue equation. Its known solutions restrict the parameter $m$. We then treat the four sporadic polynomials by changes of variables.
+
+\begin{lemma}\label{lem:invariant-one}
+    Suppose $\eta$ satisfies the hypotheses of Lemma~\ref{lem:invariant-units}. If $|\Nm(x-y\eta)|=1$ for integers $0<x<|y|$, then only $m=-1,0,2$ can occur in the family $F_m$. In all cases, $\Z[\eta]=\OK$ and $\mathfrak f_K\in\{7,9,19\}$.
+\end{lemma}
+\begin{proof}
+    If $\eta$ is a root of $F_m(X,1)$, take $(X,Y)=(x,y)$. If $\eta^{-1}$ is a root, take $(X,Y)=(y,x)$ and use $\Nm(y-x\eta^{-1})=-\Nm(x-y\eta)$. In either case $|F_m(X,Y)|=1$, and $0<x<|y|$ gives $XY(X+Y)\ne0$. Negating both coordinates if necessary gives $Y>0$, as in Thomas's theorem. In the notation of Thomas and Mignotte, the parameter is $m+1$. For $0\le m+1\le1000$, Thomas~\cite[Theorem~2]{thomas1990} lists nontrivial solutions only at $m+1=0,1,3$. Mignotte~\cite{mignotte1993} proved Thomas's conjecture that there are none for $m+1>3$. Hence $m=-1,0,2$.
+
+    In this family, $\sqrt{\disc(\Z[\eta])}=m^2+3m+9$, giving $7,9,19$, respectively. For~\eqref{eq:sporadic}, the corresponding values are $7,9,7,7$. By~\eqref{eq:order-conductor}, each value is $\mathfrak f_K[\OK:\Z[\eta]]$. Since a cubic field cannot have conductor $1$ or $3$, the index is one.
+\end{proof}
+
+\begin{theorem}\label{thm:invariant-list}
+    For a solution of~\eqref{eq:twisted} with $h\ge0$, the order $\Z[\alpha]$ is stable under conjugation if and only if $\Z[\alpha]=A_h$. In this case, both orders equal $\OK$.
+
+    There are $34$ normalized classes with this property, of which $13$ satisfy $pq(p-q)\ne0$. They consist of the $26$ classes in Table~\ref{tab:twists} with $j=h^2+h+7$ and the eight classes in Table~\ref{tab:invariant}. The sharp bound on $s$ is $61$.
+\end{theorem}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{rrrrll}
+        \toprule
+        $p$  & $q$  & $T_\alpha$ & $S_\alpha$ & Norm $1$   & Norm $-1$  \\
+        \midrule
+        1    & 0    & $-1$       & $-2$       & $(4,-9)$   &            \\
+        $-1$ & 0    & $-2$       & $-1$       &            & $(5,-9)$   \\
+        $-2$ & 0    & 6          & 5          & $(9,14)$   & $(4,13)$   \\
+        1    & $-1$ & 3          & $-4$       & $(9,-13)$  & $(5,-14)$  \\
+        1    & $-3$ & 20         & $-9$       & $(13,-61)$ & $(14,-61)$ \\
+        \bottomrule
+    \end{tabular}
+    \par\medskip
+    \caption{Solutions of $\abs{\Nm(x-y\alpha)}=1$ with $\Z[\alpha]=A_h$ and $r>3$. In every row, $h=0$.}
+    \label{tab:invariant}
+\end{table}
+
+\begin{proof}
+    Suppose $\Z[\alpha]$ is stable under conjugation. Lemma~\ref{lem:invariant-one} gives $\Z[\alpha]=\OK$, including when $x=1$. Since $\Z[\alpha]\subseteq A_h\subseteq\OK$, all three orders coincide. Conversely, $A_h$ is stable under conjugation.
+
+    Up to inversion, Lemma~\ref{lem:invariant-one} leaves $F_m(X,1)$ for $m=-1,0,2$ and the four cubics in~\eqref{eq:sporadic}. Their respective values of $j$ are $7,9,19$ and $7,9,7,7$. Inversion preserves the order and hence $j$. By~\eqref{eq:twist-index}, $j=h^2+h+7$ determines $h$ uniquely.
+
+    For $m\ge-1$, Hoshi~\cite[Theorem~1.5 and Table~1]{hoshi} gives all solutions of $F_m(X,Y)=1$ with $XY(X+Y)\ne0$, listed in Table~\ref{tab:thue-list}.
+
+    \begin{table}[htbp]
+        \centering
+        \(\begin{array}{rc}
+            \toprule
+            m  & (X,Y)                                               \\
+            \midrule
+            -1 & (-1,-1),\ (-1,2),\ (2,-1),\ (5,4),\ (4,-9),\ (-9,5) \\
+            0  & (2,1),\ (1,-3),\ (-3,2)                             \\
+            2  & (-7,-2),\ (-2,9),\ (9,-7)                           \\
+            \bottomrule
+        \end{array}\)
+        \par\medskip
+        \caption{Solutions of $F_m(X,Y)=1$ with $m\ge-1$ and $XY(X+Y)\ne0$.}
+        \label{tab:thue-list}
+    \end{table}
+
+    Negating both coordinates gives the solutions of $F_m(X,Y)=-1$. For a reciprocal root, we interchange the coordinates, which reverses the sign once more since $\Nm(Y-X\eta^{-1})=-\Nm(X-Y\eta)$.
+
+    For a root $\eta$ of $X^3-TX^2+SX-1$ in~\eqref{eq:sporadic}, write
+    \[
+        G(U,V)=\Nm(U+V\eta)=U^3+TU^2V+SUV^2+V^3.
+    \]
+    Each substitution in Table~\ref{tab:sporadic-forms} has determinant $\pm1$ and satisfies $G(U,V)=F_m(X,Y)$. It therefore gives a bijection between the integer solutions of $F_m(X,Y)=1$ and those of $G(U,V)=1$, and likewise for $-1$.
+
+    \begin{table}[htbp]
+        \centering
+        \(\begin{array}{rrrcc}
+            \toprule
+            T  & S  & m  & U   & V     \\
+            \midrule
+            6  & 5  & -1 & -X  & X-Y   \\
+            9  & 6  & 0  & X   & -3X-Y \\
+            3  & -4 & -1 & -X  & -2X-Y \\
+            20 & -9 & -1 & X-Y & 4X-5Y \\
+            \bottomrule
+        \end{array}\)
+        \par\medskip
+        \caption{Substitutions from $F_m(X,Y)$ to the four sporadic norm forms $G(U,V)$.}
+        \label{tab:sporadic-forms}
+    \end{table}
+
+    A normalized solution of a sporadic equation can have a preimage with $XY(X+Y)=0$. For example, the first row of Table~\ref{tab:sporadic-forms} sends $(-1,1)$ to $(U,V)=(1,-2)$, giving $(x,y)=(1,2)$ for $\alpha=\eta$. For the $m$ in each row, take the pairs in Table~\ref{tab:thue-list} and the three pairs $(1,0),(0,-1),(-1,1)$, together with their negatives. For each image $(U,V)$, take $(x,y)=(U,-V)$ for $\alpha=\eta$ and $(x,y)=(-V,U)$ for $\alpha=\eta^{-1}$, since $-V-U\eta^{-1}=-\eta^{-1}(U+V\eta)$. Retain the pairs with $0<x<|y|$.
+
+    Take $\alpha=\lambda$ at $h=0,1,3$, followed by the four sporadic twists in Table~\ref{tab:invariant-twists}. At fixed $h,x,y$ we identify only conjugates. In this order, the counts for $\alpha$ and $\alpha^{-1}$ are
+    \[
+        (2,3),\quad(1,2),\quad(1,2),\quad(5,1),\quad(4,0),\quad(5,1),\quad(7,0).
+    \]
+    Adding the two counts for each representative gives $5,3,3,6,4,6,7$ normalized classes for representative traces $-1,0,2,6,9,3,20$, respectively.
+
+    For the twist with $(T_\alpha,S_\alpha)=(20,-9)$, we have $h=0$ and
+    \[
+        \alpha=\lambda\mu^{-3}=-3-4\lambda+5\lambda^2,\qquad
+        \Nm(13+61\alpha)=1,\qquad \Nm(14+61\alpha)=-1.
+    \]
+    By~\eqref{eq:log-plane}, each root at fixed $h$ has a unique exponent pair. The three conjugate roots give one class at fixed $(x,y)$. Grouping by $h$ gives $24,7,3$ classes at $h=0,1,3$, respectively. Only the representatives of traces $3$ and $20$ satisfy $pq(p-q)\ne0$. They and their inverses account for $6+7=13$ classes.
+
+    By~\eqref{eq:twist-index}, precisely the $26$ entries of Table~\ref{tab:twists} with $j=h^2+h+7$ occur here. The eight pairs with $r>3$ are listed in Table~\ref{tab:invariant}. Tables~\ref{tab:twists} and~\ref{tab:invariant} give $s\le61$.
+\end{proof}
+
+Tables~\ref{tab:twists} and~\ref{tab:invariant} give $47+8=55$ classes. The rows of traces $3$ and $20$ in Table~\ref{tab:invariant} each add two classes with $pq(p-q)\ne0$, giving $24+4=28$ in all.
+
+For powers of one root, Levesque and Waldschmidt~\cite[Theorem~1.1 and \S15]{levesquewaldschmidt2015} proved a computable bound and listed solutions. After normalization, their solutions with $s\ge2$ give $11,13,1,2$ classes of absolute exponent $1,2,3,5$, respectively. By the results cited in the introduction, these are precisely the $27$ classes with $pq(p-q)=0$.
+
+By Corollary~\ref{cor:affine-stability}, $\Z[x-y\alpha]$ is stable precisely when $\Z[\alpha]$ is stable and $|y|\mid c_\alpha$. Of the $34$ classes in Theorem~\ref{thm:invariant-list}, exactly the eight in Table~\ref{tab:affine-stability} satisfy this divisibility, including both with $s=61$.
+
+For each of the eight classes in Table~\ref{tab:affine-stability}, write $\beta=x-y\alpha$ and $n=\Nm(\beta)$. The unit $n\beta$ has norm one and generates the stable order $\Z[\beta]$. The coordinate matrix of $1,\beta,\beta^2$ in the basis $(1,\alpha,\alpha^2)$ is triangular with diagonal $1,-y,y^2$. Hence $\sqrt{\disc(\Z[\beta])}=|y|^3j\ge56$, which excludes~\eqref{eq:sporadic} and the reciprocal polynomials. By Lemma~\ref{lem:invariant-units}, $n\beta$ is a root of $F_m(X,1)$ for some $m\in\Z$. Here $m$ may be less than $-1$, since inversion sends $m$ to $-m-3$. Hence
+\[
+    \Nm(\beta+n)=n\Nm(1+n\beta)=-nF_m(-1,1)=-n.
+\]
+Replacing $x$ by $x+n$ preserves the order and reverses the sign of the norm. We have $0<x+n<|y|$, since at either endpoint $|y|^3$ would divide the norm. The operation is therefore an involution. In each pair, write $x_0$ for the value of $x$ giving norm $1$. Then $x_0+1$ gives norm $-1$. The last column of Table~\ref{tab:affine-stability} records $m=\Tr(x_0-y\alpha)=3x_0-yT_\alpha$. For $x=x_0+1$, the parameter of $n\beta$ is $\Tr(-(x_0+1-y\alpha))=-m-3$.
+
+\begin{table}[htbp]
+    \centering
+    \(\begin{array}{rrrrrr}
+        \toprule
+        h & T_\alpha & S_\alpha & x_0 & y   & m    \\
+        \midrule
+        0 & 6        & 5        & 1   & 3   & -15  \\
+        0 & 3        & -4       & 1   & -3  & 12   \\
+        1 & 9        & 6        & 2   & 7   & -57  \\
+        0 & 20       & -9       & 13  & -61 & 1259 \\
+        \bottomrule
+    \end{array}\)
+    \par\medskip
+    \caption{The eight normalized classes of solutions of $\abs{\Nm(x-y\alpha)}=1$ for which $\Z[x-y\alpha]$ is stable under conjugation. Each row gives $x=x_0$ and $x=x_0+1$.}
+    \label{tab:affine-stability}
+\end{table}
+
+In the last row, $m=39+61\cdot20=1259$. Thus at $h=0$ the element $13+61\lambda\mu^{-3}$ is conjugate to the unit $\lambda^{-8}\mu^3$ attaining $\nu^2=97$ in Proposition~\ref{prop:invariant-twists}. Since $z\mapsto-1-z^{-1}$ cycles through the roots of $F_{1259}(X,1)$ and each root is a unit in the order it generates, all three generate $A_{1260}$. The two affine generators differ by one, so
+\[
+    \Z[13+61\alpha]=\Z[14+61\alpha]=A_{1260}\subseteq A_0=\Z[\alpha].
+\]
+In the basis $(1,\alpha,\alpha^2)$, the powers $1,13+61\alpha,(13+61\alpha)^2$ give a triangular matrix with diagonal $1,61,61^2$. Hence $[A_0:A_{1260}]=61^3$.
+
+The normalization matters here. In the first row of Table~\ref{tab:affine-stability}, we have $(T_\alpha,S_\alpha)=(6,5)$ and $j=7$. Interchanging the coordinates of $(2,3,\alpha)$ and inverting the twist preserves the absolute norm. Since $5^2-3\cdot6=7$, we have $c_{\alpha^{-1}}=1$, so $\Z[3-2\alpha^{-1}]$ is not stable.
+
+We finish by extending the bound $s\le61$ to weighted pairs with stable joint order.
+
+\begin{proposition}\label{prop:joint-maximal}
+    Suppose $au+sv=1$ with integers $1\le a<s$ and nonrational units $u,v$ in a cyclic cubic field $K$. The joint order $R=\Z[u,v]$ is stable under conjugation if and only if $R=\OK$. In this case, $\mathfrak f_K\in\{7,9,19\}$ and $s\le61$. Equality occurs for both $a=13$ and $a=14$.
+\end{proposition}
+\begin{proof}
+    Suppose $R$ is stable. The norm-one unit $\eta=cv/u$, where $c=\Nm(u)\Nm(v)$, generates $R$ by~\eqref{eq:R}. Taking $(x,y)=(a,-cs)$ gives $0<x<|y|$ and $x-y\eta=u^{-1}$. Lemma~\ref{lem:invariant-one} therefore gives $R=\OK$ and $\mathfrak f_K\in\{7,9,19\}$. Up to inversion, $\eta$ has the same minimal polynomial as one of the seven twists in the proof of Theorem~\ref{thm:invariant-list}. Sending $\eta$ or $\eta^{-1}$ to the corresponding twist embeds $R=\Z[\eta]=\Z[\eta^{-1}]$ in $A_h$. By Proposition~\ref{prop:twist-order} the pair therefore gives a twist with the same weights. Its order is the image of the maximal order $R$, so Theorem~\ref{thm:invariant-list} gives $s\le61$. By~\eqref{eq:pair-from-twist} and~\eqref{eq:R}, the solutions with $(x,y)=(13,-61),(14,-61)$ in Table~\ref{tab:invariant} give weighted pairs with stable joint order and $s=61$. Conversely, the maximal order is always stable.
+\end{proof}
+
+\section*{Statements and Declarations}
+
+The author received no funding for this work and declares no competing interests.
+
+\bibliographystyle{plain}
+\begingroup
+\raggedright
+\linespread{0.91}
+\bibliography{references}
+\endgroup
+\end{document}

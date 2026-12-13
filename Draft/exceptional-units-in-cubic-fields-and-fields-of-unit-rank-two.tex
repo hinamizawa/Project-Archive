@@ -1,0 +1,457 @@
+\documentclass[11pt,leqno,oneside,letterpaper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{eulervm}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{xurl}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage{orcidlink}
+
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\Ot}{\mathcal O_t}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\gp}[1]{\langle#1\rangle}
+
+\title[Exceptional units in cubic fields and fields of unit rank two]{Exceptional units in cubic fields\\ and fields of unit rank two}
+\author[J.~Lu]{Junyu Lu\,\orcidlink{0009-0001-4973-3198}}
+\address{Department of Mathematics, Yang-En University, Quanzhou, Fujian, China, 362014}
+\email{jy.lu@outlook.com}
+\date{}
+\subjclass[2020]{11R16, 11R27}
+\keywords{exceptional unit, cubic field, cubic order, unit rank two, unit equation, regulator}
+\hypersetup{pdftitle={Exceptional units in cubic fields and fields of unit rank two},pdfauthor={Junyu Lu}}
+
+\begin{document}
+\begin{abstract}
+    An exceptional unit is a unit \(u\) for which \(1-u\) is also a unit. We prove Nagell's conjecture that a totally real non-Galois cubic field has either no exceptional units or one orbit of six under complementation and inversion. A cubic order has more than six exceptional units precisely when it is maximal and its discriminant is \(-23\), \(49\), \(81\), \(169\), or \(361\). We also prove Niklasch's conjecture on primitive exceptional units. In each degree \(3,4,5,6\), infinitely many isomorphism classes of fields of unit rank two have exactly six primitive exceptional units, and only finitely many have more. Finally, we prove Leutbecher and Martinet's conjecture on the Lenstra constant of fields of unit rank at most two. Apart from finitely many isomorphism classes, the Lenstra constant is at most three unless the field contains \(\mathbb Q[\sqrt5]\) or a cubic subfield of discriminant \(49\) or \(-23\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Suppose $K$ is a number field with ring of integers $\OK$. We call an element $\gamma\in K$ \emph{primitive in $K$} if $\Q[\gamma]=K$. A unit $u\in\OK^\times$ is called \emph{exceptional} if $1-u$ is also a unit. Let $u$ be an exceptional unit. The \emph{associates} of $u$ are $u$ itself and the units obtained from it by repeated complementation $x\mapsto1-x$ and inversion $x\mapsto x^{-1}$. These associates are all exceptional and form the \emph{orbit}
+\begin{equation}\label{eq:orbit}
+    u,\quad 1-u,\quad u^{-1},\quad (1-u)^{-1},\quad
+    1-u^{-1},\quad u(u-1)^{-1}.
+\end{equation}
+An exceptional unit of degree at least three has six distinct associates~\cite[Lemma~2.1]{Niklasch1995}. All the associates of $u$ generate the same field.
+
+For integers $t$, consider the polynomials
+\[
+    f_t(X)=X(X-1)(X+t)-1,
+\]
+which were studied by Ennola~\cite[\S1]{Ennola1991}. For $t\geq3$, let $\theta_t$ be the unique positive root of $f_t(X)$. Since $\theta_t(\theta_t-1)(\theta_t+t)=1$, both $\theta_t$ and $1-\theta_t$ are exceptional units. Write $K_t=\Q[\theta_t]$ and let $\Ot$ be its ring of integers. For $t\geq3$, the polynomial $f_t$ is irreducible and its discriminant is positive and nonsquare. Thus $K_t$ is a totally real non-Galois cubic field.
+
+Nagell conjectured that if a totally real non-Galois cubic field contains an exceptional unit $u$, then every exceptional unit in the field is an associate of $u$~\cite[\S3]{NagellType1970}~\cite[\S3]{Niklasch1995}. Ennola~\cite[\S1]{Ennola1991} observed that Nagell's conjecture is equivalent to the assertion that the fields $K_t$, $t\geq3$, are pairwise nonisomorphic.
+
+
+%To bound $|\Nm(\alpha)|$, we make $|\sigma(\alpha)|$ small at one embedding $\sigma$ and estimate the remaining factors. If $K_s\simeq K_t$ for $s>t\geq3$, comparing their logarithmic unit lattices gives a unit $\xi\ne1$ in the normal closure with $|\Nm(\xi-1)|<1$, contrary to integrality. For Niklasch's conjecture, choose units $a,b$ from distinct orbits, both large at one place and close to one at another. At the first place choose $m\in\Z$ to minimize $\bigl|\log|b/a^m|\bigr|$. The small value of $1-b/a^m$ at the second place and the height bounds force its norm to vanish. For Leutbecher and Martinet's conjecture, the product formula for the unit difference $v-u$ in an exceptional set $\{0,1,u,v\}$ gives the height comparison needed for the same nearest-power lemma.
+
+\begin{theorem}\label{thm:main}
+    A totally real non-Galois cubic field has either no exceptional units or one orbit of six exceptional units as in~\eqref{eq:orbit}. Equivalently, the fields $K_t$ are pairwise nonisomorphic for integers $t\geq3$.
+\end{theorem}
+
+%Suppose that $s,t$ are integers with $s>t\geq3$ and $K_s\simeq K_t$. After identifying the fields and ordering their real embeddings, we can regard the logarithmic images of $\theta_s,\theta_s-1$ and $\theta_t,\theta_t-1$ as vectors in the same unit lattice. The resulting integral relations and the regulator estimates give $s>500t$. With this bound we construct a nonzero algebraic integer in the splitting field of $f_t(X)$ whose norm has absolute value less than one.
+
+Niklasch~\cite[\S3]{Niklasch1995} stated that the cyclic cubic fields of conductors $7,9,13,19$ have $42,18,12,12$ exceptional units, respectively, and that every other cyclic cubic field has at most six. Martinet suggested that exactly five cubic fields have more than six exceptional units~\cite{Martinet2013Erratum}. The following corollary identifies these five fields and shows that every proper cubic order has at most six exceptional units.
+
+%An order in $K$ is a subring $R\subseteq\OK$ containing $1$ with $[\OK:R]<\infty$. An exceptional unit of $R$ is an element $u\in R^\times$ for which $1-u\in R^\times$.
+
+\begin{corollary}\label{cor:counts}
+    Let $K$ be a cubic number field with ring of integers $\OK$. If $\OK$ has discriminant $-23$, $49$, $81$, $169$, or $361$, then $\OK$ has $12$, $42$, $18$, $12$, or $12$ exceptional units, respectively. Every proper order in $K$ has either no exceptional units or one orbit of six as in~\eqref{eq:orbit}. The same holds for $\OK$ if its discriminant is outside this list.
+\end{corollary}
+
+For a number field of signature $(r_1,r_2)$, where $r_1$ counts real embeddings and $r_2$ counts pairs of complex embeddings, unit rank two means $r_1+r_2=3$. The possible signatures in degrees $d=3,4,5,6$ are therefore $(3,0),(2,1),(1,2),(0,3)$, respectively. Niklasch~\cite[\S3]{Niklasch1997} writes $C_2(d,2)$ for the largest integer $k$ such that infinitely many pairwise nonisomorphic fields of degree $d$ and unit rank two contain $k$ primitive exceptional units. He conjectured that $C_2(d,2)=6$ in each of these degrees~\cite[Conjecture~5.1]{Niklasch1997}.
+
+\begin{theorem}\label{thm:rank-two}
+    Up to isomorphism, only finitely many number fields of unit rank two contain more than one orbit of primitive exceptional units in their rings of integers. For each $d\in\{3,4,5,6\}$, infinitely many pairwise nonisomorphic fields of degree $d$ and unit rank two contain exactly six primitive exceptional units. Consequently, $C_2(d,2)=6$ for $d\in\{3,4,5,6\}$.
+\end{theorem}
+
+A subset $S\subseteq\OK$ is \emph{exceptional} if $a-b\in\OK^\times$ for all distinct $a,b\in S$. The \emph{Lenstra constant} $M(K)$ is the greatest possible cardinality of an exceptional subset of $\OK$~\cite[\S1]{Lenstra1977}. For any nonzero prime ideal $\mathfrak p$ of $\OK$, distinct elements of an exceptional set have distinct residues modulo $\mathfrak p$, so the set has at most $|\OK/\mathfrak p|$ elements. The next theorem proves the conjecture of Leutbecher and Martinet~\cite[Conjecture~6.1.7]{LeutbecherMartinet1982}.
+
+\begin{theorem}\label{thm:lenstra}
+    Let $F_{49}$ and $F_{-23}$ denote the cubic fields of discriminants $49$ and $-23$, respectively. For all but finitely many isomorphism classes of number fields $K$ of unit rank at most two, the Lenstra constant $M(K)$ satisfies
+    \[
+        \begin{aligned}
+            M(K) & =7,    &  & \text{if }F_{49}\subseteq K;     \\
+            M(K) & =5,    &  & \text{if }F_{-23}\subseteq K;    \\
+            M(K) & =4,    &  & \text{if }\Q[\sqrt5]\subseteq K; \\
+            M(K) & \leq3, &  & \text{otherwise.}
+        \end{aligned}
+    \]
+\end{theorem}
+
+\noindent  Here each inclusion denotes the existence of a $\Q$-embedding into $K$.
+
+
+% For a field $K$ of degree $d$, write $H(\gamma)=d\,h(\gamma)$ for the scaled logarithmic height of $\gamma\in K^\times$, where $h$ is the absolute logarithmic Weil height. Suppose $K$ has unit rank two and every proper subfield has unit rank at most one. If a four-element exceptional set in $\OK$ contains $0,1$ and a primitive element, then $K$ contains a primitive exceptional unit $\gamma$ with $H(\gamma)\leq56$ (Lemma~\ref{lem:primitive-vertex}).
+
+\subsection*{Organization of the article}
+Section~\ref{sec:lattice} parametrizes the orbits of exceptional units in a totally real non-Galois cubic field $K$ by the integers $t\geq3$ for which $K\simeq K_t$. In Section~\ref{sec:comparison}, we compare the logarithmic unit lattices and show that distinct parameters yield nonisomorphic fields, proving Theorem~\ref{thm:main}. Section~\ref{sec:orders} classifies the cubic orders with more than six exceptional units and determines the possible indices of orders in $K_t$ that contain an exceptional unit. Sections~\ref{sec:rank-two} and~\ref{sec:lenstra} both use Lemma~\ref{lem:nearest-power} to compare two exceptional units. In Section~\ref{sec:rank-two}, a regulator estimate and a height bound for the ordinary unit equation rule out a second primitive orbit outside finitely many field classes of unit rank two. An infinite family in each degree $3,4,5,6$ then gives Niklasch's conjecture. In Section~\ref{sec:lenstra}, the height comparison follows from the fact that the difference of two distinct elements of an exceptional set has norm $\pm1$. We then descend to proper subfields to prove Leutbecher and Martinet's conjecture on the Lenstra constant.
+
+\section{Normalization and the logarithmic lattice}\label{sec:lattice}
+
+Let $u$ be an exceptional unit of a cubic field $K$. Neither of the rational units $\pm1$ is exceptional. Thus $u\notin\Q$, and the tower law gives $\Q[u]=K$. We write $\Nm=\Nm_{K/\Q}$ for the field norm. The \emph{norm pair} $(a,b)=(\Nm(u),\Nm(1-u))$ determines two values of the monic minimal polynomial $\mu_u(X)$ of $u$, namely, $\mu_u(0)=-a$ and $\mu_u(1)=b$. We use these values to recover Ennola's two families of defining polynomials~\cite[\S1]{Ennola1991}.
+
+Complementation sends $(a,b)$ to $(b,a)$, and inversion sends it to $(a,-ab)$, since $1-u^{-1}=(u-1)/u$, $\Nm(-1)=-1$ and $a,b\in\{\pm1\}$. Both operations fix $(-1,-1)$. If one associate has pair $(-1,-1)$, all six do. Otherwise complementation exchanges the associates with pairs $(1,-1)$ and $(-1,1)$, and inversion exchanges those with pairs $(1,-1)$ and $(1,1)$. Since both operations are bijections, the three norm pairs occur equally often, that is, twice each.
+
+Suppose first that $u$ has norm pair $(-1,-1)$, and let $n\in\Z$ be the coefficient of $X^2$ in $\mu_u(X)$. The values $\mu_u(0)=1$ and $\mu_u(1)=-1$ give $g_n(X)=-\mu_u(-X)=X^3-nX^2-(n+3)X-1$, the minimal polynomial of $-u$. Its square discriminant $(n^2+3n+9)^2$ shows that $K$ is cyclic. The polynomials $g_n(X)$ are known as Shanks's cubic polynomials~\cite[\S1]{Shanks1974}, and the fields generated by their roots are called \emph{simplest cubic fields}~\cite[\S1]{hoshi}. For integers $n\geq-1$, Vukusic and Ziegler~\cite[Theorem~1]{vukusicziegler2022} classify, in particular, the solutions of $x+y=1$ in units of the order $\Z[u]$.
+
+Now suppose that $u$ does not have norm pair $(-1,-1)$. Choose one of the two associates with norm pair $(1,-1)$ and, after renaming if necessary, denote it by $u$. Its monic minimal polynomial $\mu_u(X)$ satisfies $\mu_u(0)=\mu_u(1)=-1$. The monic cubic $\mu_u(X)+1$ is therefore divisible by $X(X-1)$. The quotient is monic and linear, giving $\mu_u(X)=f_t(X)$ for some $t\in\Z$. The other associate with this pair is $(1-u^{-1})^{-1}=u/(u-1)$. Indeed, $\Nm(u-1)=-\Nm(1-u)=1$ gives $\Nm(u/(u-1))=1$, and $1-u/(u-1)=(1-u)^{-1}$ has norm $-1$. The identity $(X-1)^3f_{-t-3}(X/(X-1))=-f_t(X)$ shows that $u/(u-1)$ is a root of $f_{-t-3}(X)$. Note that exactly one of $t$ and $-t-3$ is at least $-1$. The orbit therefore determines a unique parameter $t\geq -1$. Conversely, each $f_t(X)$ is irreducible by the rational root test, and its roots have norm pair $(1,-1)$ because $f_t(0)=f_t(1)=-1$.
+
+Write $\Delta(T)=(T^2+3T-1)^2-32$. Then $\Delta(t)$ is the discriminant of the cubic polynomial $f_t(X)$. For $t=-1,0,1,2$, the discriminants are $-23,-31,-23,49$, respectively. For $t\geq3$, write $m=t^2+3t-1\geq17$. Then $2m-1>32$, so $(m-1)^2<\Delta(t)=m^2-32<m^2$. Among the integers $t\geq-1$, precisely those with $t\geq3$ therefore give totally real non-Galois cubic fields.
+
+Fix a totally real non-Galois cubic field $K$. For each integer $t\geq3$, $K$ contains a root of $f_t(X)$ if and only if $K\simeq K_t$. The field $K$ contains at most one root of each $f_t(X)$, since two roots would give the third and make $K/\Q$ Galois. Thus the exceptional orbits in $K$ correspond bijectively to the integers $t\geq3$ for which $K\simeq K_t$ (see also~\cite[\S1]{Ennola1991}). This proves the equivalence part of Theorem~\ref{thm:main}, and it remains to show that $K_s$ and $K_t$ are not isomorphic when $s>t\geq3$.
+
+Fix an integer $t\geq3$. To bound the conjugates of $\theta_t$ and $\theta_t-1$, we first locate the roots of $f_t(X)$. The polynomial changes sign on each of the intervals $(-t,1-t)$, $(-1/t,0)$ and $(1,1+1/t)$. Write the three roots in increasing order as $-v,-\beta,1+w$. Then $\theta_t=1+w$ is the unique positive root, $t-1<v<t$ and $0<\beta,w<1/t$. In Louboutin's notation with $l=t$, the roots $-v,-\beta,1+w$ are $\varepsilon_l,\varepsilon_l',\varepsilon_l''$, respectively~\cite[\S1]{Louboutin2017}. Substituting $-\beta$ and $1+w$ into $f_t(X)=0$ gives
+\begin{equation}\label{eq:smallroots}
+    \beta(1+\beta)(t-\beta)=1,\qquad w(1+w)(t+1+w)=1.
+\end{equation}
+For each fixed integer $t\geq3$, the functions $x\mapsto x(1+x)(t-x)$ and $x\mapsto x(1+x)(t+1+x)$ increase strictly on $[0,1/t]$. By~\eqref{eq:smallroots}, they take the value $1$ at $\beta$ and $w$, respectively. Increasing $t$ increases both function values at each fixed $x>0$, so the solutions $\beta$ and $w$ decrease strictly as $t$ increases. At $x=1/(2t)$, both functions have value less than $1$. It follows that $\beta,w>1/(2t)$.
+
+For the fixed integer $t$, we omit the subscript $t$ from the following six logarithms and set
+\[
+    A=\log\theta_t=\log(1+w),\,B=-\log w,\, C=\log v,\, D=\log(1+v),\, E=\log(1+\beta),\, L=-\log\beta.
+\]
+The norm identities for $\theta_t$ and $\theta_t-1$ give $v\beta(1+w)=1$ and $(1+v)(1+\beta)w=1$, respectively. Thus
+\[
+    L=C+A,\qquad B=D+E.
+\]
+Using the bounds for $v,\beta,w$ and the inequalities $x/(1+x)\leq\log(1+x)<x$ for $x>0$, we get
+\begin{equation}\label{eq:logbounds}
+    \frac{1}{3t}<A,E<\frac1t,\qquad
+    \log t<L,D<\log(t+1),\qquad \log t<B<\log t+\frac2t.
+\end{equation}
+To see the upper bound on $L$, use $\beta^{-1}=(1+\beta)(t-\beta)<t+1$. The upper bound on $B$ follows from $B=D+E<\log(t+1)+1/t<\log t+2/t$.
+
+We number the three real embeddings $\sigma_{t,1},\sigma_{t,2},\sigma_{t,3}:K_t\hookrightarrow\R$ in increasing order of their values at $\theta_t$. In the Minkowski embedding $\iota_t(x)=(\sigma_{t,1}(x),\sigma_{t,2}(x),\sigma_{t,3}(x))$, we use this order for every $x\in K_t$. In particular,
+\[
+    \iota_t(\theta_t)=(-v,-\beta,1+w),\qquad \iota_t(\theta_t-1)=(-v-1,-\beta-1,w).
+\]
+
+To compare the unit lattices for different parameters $t$, we take logarithms of the absolute values of the ordered Minkowski coordinates. For $u\in\Ot^\times$, write
+\[
+    \lambda_t(u)=\bigl(\log|\sigma_{t,1}(u)|,\log|\sigma_{t,2}(u)|,\log|\sigma_{t,3}(u)|\bigr).
+\]
+Since the coordinates sum to $\log|\Nm_{K_t/\Q}(u)|=0$, $\lambda_t(u)$ lies in the plane $V\subset\R^3$ of triples with sum zero. In particular, $\lambda_t(\theta_t)=(C,-L,A)$ and $\lambda_t(\theta_t-1)=(D,E,-B)$. Let $e_1,e_2,e_3$ be the standard basis of $\R^3$. In the ordered basis $(e_1-e_2,e_1-e_3)$ of $V$, a triple $(x_1,x_2,x_3)\in V$ has coordinates $(-x_2,-x_3)$. The coordinate columns of these two logarithmic vectors form the matrix
+\begin{equation}\label{eq:matrix}
+    M_t=\begin{pmatrix}L&-E\\-A&B\end{pmatrix}.
+\end{equation}
+Since $L=C+A$ and $B=D+E$, we have $\det M_t=LB-AE=LD+CE>(\log t)^2$ by~\eqref{eq:logbounds}. Write $R_t=\det M_t$ for the regulator of the subgroup generated by $\theta_t,\theta_t-1$ and $-1$, and let $j_t$ be the index of this subgroup in $\Ot^\times$. In these coordinates, the full logarithmic unit lattice $\lambda_t(\Ot^\times)$ has covolume $R_{K_t}$, the field regulator. Since $\ker\lambda_t=\{\pm1\}$, the columns of $M_t$ generate a sublattice of index $j_t$, giving $R_t=j_tR_{K_t}$. Let $I$ denote the $2\times2$ identity matrix and $\|\cdot\|_\infty$ the maximum absolute row sum norm.
+
+\begin{lemma}\label{lem:regulator}
+    For integers $t\geq3$, the subgroup regulator $R_t$ increases strictly with $t$, and
+    \begin{equation}\label{eq:matrixbounds}
+        (\log t)^2<R_t<(\log t+2/t)^2,\qquad
+        \|M_t-(\log t)I\|_\infty<3/t,\qquad \|M_t^{-1}\|_\infty<2/\log t .
+    \end{equation}
+    For integers $t>500$, we have $j_t<R_t<1.01(\log t)^2$. For every integer $t\geq3$, we have $j_t\leq t/3$.
+\end{lemma}
+\begin{proof}
+    Since $\beta$ and $w$ decrease strictly with $t$, $L$ and $B$ increase, and $A$ and $E$ decrease. Hence $R_t=LB-AE$ increases strictly. Since $R_t=LD+CE$ and $C,E>0$, equation~\eqref{eq:logbounds} gives $R_t>(\log t)^2$. The upper bound follows from $R_t<LB$ and~\eqref{eq:logbounds}. Applying~\eqref{eq:logbounds} to each row gives the bound for $M_t-(\log t)I$. For $M_t^{-1}$ the two row sums are $(B+E)/R_t$ and $(L+A)/R_t$. Both numerators are less than $\log t+3/t<2\log t$, and $R_t>(\log t)^2$ gives the stated bound.
+
+    To bound $j_t$, we use $j_t=R_t/R_{K_t}$. The exceptional set $\{0,1,\theta_t\}$ gives $M(K_t)\geq3$. The smallest totally real cubic discriminant is $49$, and the unique field of that discriminant is cyclic~\cite[\S B.4]{Cohen1993}. Since $K_t$ is non-Galois, its discriminant exceeds $49$. It follows that Martinet's corrected theorem~\cite{Martinet2013Erratum} gives $M(K_t)\leq3$. Thus $M(K_t)=3$. By Leutbecher and Martinet~\cite[Remark~4.3.2]{LeutbecherMartinet1982}, the smallest discriminant of a totally real non-Galois cubic field with Lenstra constant $3$ is $257$. Hence $\operatorname{disc}(K_t)\geq257$. By Cusick's bound~\cite[Theorem~1]{CusickRegulators1984}, $R_{K_t}\geq\frac1{16}\log^2(257/4)>1$, giving $j_t<R_t$.
+
+    For integers $t>500$, the bound $\log t>\log 500>6$ gives $2/(t\log t)<1/1500$. Hence
+    \[
+        (\log t+2/t)^2<\left(1+1/1500\right)^2(\log t)^2<1.01(\log t)^2.
+    \]
+    Since the function $x\mapsto(\log x)^2/x$ decreases for real $x>e^2$ and $1.01(\log 500)^2/500<1/3$, we also have $1.01(\log t)^2<t/3$.
+
+    For $3\leq t\leq500$, Ennola proved that $j_t=1$~\cite[Theorem~4.1(iv)]{Ennola1991}, which gives the remaining cases of $j_t\leq t/3$.
+\end{proof}
+
+Ennola conjectured that $j_t=1$ for every $t\geq3$. He observed that $R_t$ increases with $t$, so his conjecture would imply Nagell's~\cite[Conjecture~4.1 and the following paragraph]{Ennola1991}. Louboutin proved $j_t=1$ for $3\leq t\leq5\cdot10^7$~\cite[Theorem~1]{Louboutin2017}. The next section treats the possibility that the distinguished units generate a proper subgroup.
+
+\section{Proof of Nagell's conjecture}\label{sec:comparison}
+
+Suppose that $t$ and $s$ are integers with $3\leq t<s$ and that there is an isomorphism $\varphi:K_s\to K_t$. We use $v,\beta,w$ and the unsubscripted logarithms for the parameter $t$ as in the last section. Composing the three real embeddings of $K_t$ with $\varphi$ gives the three real embeddings of $K_s$. Hence a single coordinate permutation sends $\iota_s(x)$ to $\iota_t(\varphi(x))$ for every $x\in K_s$. Let $P$ be the matrix of this permutation on $V$ with respect to the ordered basis $(e_1-e_2,e_1-e_3)$. The same coordinate permutation sends $\lambda_s(u)$ to $\lambda_t(\varphi(u))$ for every unit $u$ of $K_s$. In particular, the columns of $PM_s$ lie in the full logarithmic unit lattice of $K_t$. Each column of $P$ or $P^{-1}$ gives the coordinates of a difference $e_i-e_j$ in the chosen basis. These coordinates belong to $\{-1,0,1\}$, so both matrices are integral and each absolute row sum is at most $2$.
+
+We multiply $PM_s$ on the right by $P^{-1}$ to use the bound $\|M_s-(\log s)I\|_\infty<3/s$ from~\eqref{eq:matrixbounds}. Indeed, $PM_sP^{-1}-(\log s)I=P(M_s-(\log s)I)P^{-1}$. The columns of $PM_sP^{-1}$ still lie in the full logarithmic unit lattice of $K_t$, since $P^{-1}$ has integral entries. Set $J=M_t^{-1}P(M_s-(\log s)I)P^{-1}$. Write $Q$ for the coordinate matrix of the columns of $PM_sP^{-1}$ in the basis formed by the columns of $M_t$. Then
+\begin{equation}\label{eq:comparison}
+    Q = M_t^{-1}PM_sP^{-1}=(\log s)M_t^{-1}+J, \qquad   \|J\|_\infty < \frac{2}{\log t}\cdot2\cdot\frac{3}{s}\cdot2=\frac{24}{s\log t}.
+\end{equation}
+The estimate for $J$ follows by submultiplicativity from~\eqref{eq:matrixbounds} and $\|P\|_\infty,\|P^{-1}\|_\infty\leq2$. The lattice $M_t\Z^2$ has index $j_t$ in the full logarithmic unit lattice. For each column $\mathbf c$ of $PM_sP^{-1}$, we therefore have $j_t\mathbf c\in M_t\Z^2$. Thus $j_tM_t^{-1}\mathbf c\in\Z^2$. These integral vectors are precisely the columns of $j_tQ$.
+
+For $t=3,4$, we use numerical bounds on $R_t/A$ to estimate $Q_{21}$ in Lemma~\ref{lem:separation}. For $t=3$ we also need $E_3/A_3$ in the proof of Theorem~\ref{thm:main}. Since $R_t$ increases and $A$ decreases, $R_t/A$ increases. Direct numerical evaluation at the roots of $f_3$ and $f_4$ gives $R_3/A_3\approx10.89549$, $R_4/A_4\approx17.65643$, and $E_3/A_3\approx1.38992$ to five decimal places. In particular,
+\begin{equation}\label{eq:smallbounds}
+    10.8<R_3/A_3<11,\quad 17.4<R_4/A_4<18,\quad 1.37<E_3/A_3<1.40.
+\end{equation}
+
+
+\begin{lemma}\label{lem:separation}
+    Suppose $t$ and $s$ are integers with $3\leq t<s$. If $K_t\simeq K_s$, then $s>500t$.
+\end{lemma}
+\begin{proof}
+    If $s\leq500$, the equalities $j_t=j_s=1$ imply that $R_t$ and $R_s$ both equal the regulator of the same field. This contradicts $R_t<R_s$ from Lemma~\ref{lem:regulator}. Suppose then that $500<s\leq500t$. For $t=3,4$, the bounds in~\eqref{eq:smallbounds} give $10.8<R_t/A<18$. Since $6<\log s<8$ and $|J_{21}|<0.044$, equation~\eqref{eq:comparison} gives
+    \[
+        0<\frac{6}{18}-0.044<Q_{21}=\frac{\log s}{R_t/A}+J_{21}<\frac{8}{10.8}+0.044<1.
+    \]
+    But $j_t=1$, so $Q_{21}$ is an integer, a contradiction.
+
+    For $t\geq5$, we show that $Q$ is a scalar multiple of the identity matrix $I$. It is enough to show that its off-diagonal entries vanish and its diagonal entries are equal. Since $j_tQ$ has integral entries, it suffices to bound $j_t|Q_{12}|$, $j_t|Q_{21}|$ and $j_t|Q_{11}-Q_{22}|$ strictly below one. Set $b_t=(t+1)/(t(t-1))$. The sum of the roots gives $\beta-w=t-v$, and $f_t(-v)=0$ gives $t-v=1/(v(v+1))$. Since $w^{-1}=(1+\beta)(1+v)$, we have
+    \[
+        0<\frac{\beta-w}{w}=\frac{1+\beta}{v}<\frac{1+1/t}{t-1}=b_t.
+    \]
+    Hence $0<B-L=\log(\beta/w)=\log(1+(1+\beta)/v)<b_t$. Also $0<A,E<1/t<b_t$ by~\eqref{eq:logbounds}. The off-diagonal entries of $M_t^{-1}$ are $E/R_t$ and $A/R_t$, and the diagonal entries differ by $(B-L)/R_t$. For the diagonal difference in $J$, we have $|J_{11}-J_{22}|\leq|J_{11}|+|J_{22}|<48/(s\log t)$. By~\eqref{eq:comparison}, each of the three integers $j_tQ_{12},j_tQ_{21},j_t(Q_{11}-Q_{22})$ therefore has absolute value less than
+    \begin{equation}\label{eq:entry-bound}
+        \frac{j_t b_t\log s}{R_t}+\frac{48j_t}{s\log t}.
+    \end{equation}
+    For integers $t$ with $5\leq t\leq500$, we have $j_t=1$, $b_t\leq0.3$ and $\log s\leq\log t+\log500$. Since $(x+\log500)/x^2$ decreases for $x>0$ and $\log t>1.6$, the sum in~\eqref{eq:entry-bound} is less than $0.3(1.6+6.22)/1.6^2+48/(500\cdot1.6)<1$. For integers $t>500$, we have $j_t/R_t<1$, $j_t<1.01(\log t)^2$, $b_t<1.01/t$ and $\log s<2\log t$. The two terms in~\eqref{eq:entry-bound} are then less than $2.02(\log t)/t$ and $48.48(\log t)/s$, respectively. Since $s>t$ and $(\log t)/t$ decreases in this range, their sum is less than $50.5(\log t)/t<1$.
+
+    The three integers therefore vanish. Since $j_t>0$, we have $Q_{12}=Q_{21}=0$ and $Q_{11}=Q_{22}$. Hence $Q=Q_{11}I$, with $Q_{11}\ne0$ since $Q$ is invertible. By~\eqref{eq:comparison}, we have $$PM_sP^{-1}=Q_{11}M_t.$$ We show that this equality is impossible by using a quantity which decreases strictly along the matrices $M_t$ and is invariant under conjugation and multiplication by a nonzero constant. For a $2\times2$ matrix $M$ of nonzero trace, define
+    \[
+        \Phi(M)=1-\frac{4\det M}{(\operatorname{tr}M)^2}.
+    \]
+    Conjugation preserves both trace and determinant. The matrix $Q_{11}M_t$ has trace $Q_{11}\operatorname{tr}M_t$ and determinant $Q_{11}^2\det M_t$. Hence $\Phi(M_s)=\Phi(M_t)$. Since $\operatorname{tr}M_t=B+L$ and $\det M_t=LB-AE$, we have
+    \[
+        \Phi(M_t)=\frac{(B-L)^2+4AE}{(B+L)^2}.
+    \]
+    As $t$ increases through the integers, $v$ increases because $t-1<v<t$, and $\beta$ decreases. Thus $B-L=\log(1+(1+\beta)/v)$ is positive and decreases. The product $AE$ also decreases, and $B+L$ increases. Since $s>t$, we obtain $\Phi(M_s)<\Phi(M_t)$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+    Now suppose that $K_s\simeq K_t$ for some integers $s,t$ with $s>t\geq3$. By Lemma~\ref{lem:separation}, $s>500t$. Let $F\subset\R$ be the splitting field of $f_t(X)$. Set $p=j_tQ_{12}$ and $q=j_tQ_{21}$. By~\eqref{eq:comparison}, $p$ and $q$ are close to $j_tE\log s/R_t$ and $j_tA\log s/R_t$, respectively. Since $A(j_tE\log s/R_t)=E(j_tA\log s/R_t)$, only the approximation errors contribute to $pA-qE$. To realize $pA-qE$ as the logarithm of a unit close to $1$ under the inclusion $F\hookrightarrow\R$, we set
+    $$\xi=\frac{\theta_t^p}{(1+\beta)^q}>0.$$
+    The exponents $p$ and $q$ are integers since $j_tQ$ has integral entries. The off-diagonal entries of~\eqref{eq:comparison} give $p-j_tE\log s/R_t=j_tJ_{12}$ and $q-j_tA\log s/R_t=j_tJ_{21}$. To estimate $\log\xi=pA-qE$, multiply the first identity by $A$ and subtract $E$ times the second. We obtain
+    \[
+        \log\xi = A\left(p-\frac{j_tE\log s}{R_t}\right)-E\left(q-\frac{j_tA\log s}{R_t}\right) = j_t(AJ_{12}-EJ_{21}).
+    \]
+    By the triangle inequality, $|\log\xi|\leq j_t(A|J_{12}|+E|J_{21}|)$. The bound on $\|J\|_\infty$ in~\eqref{eq:comparison} therefore gives $$|\log\xi|<\frac{24j_t(A+E)}{s\log t}<\frac{48j_t}{ts\log t}<\frac{15}{s},$$ where $48j_t/(t\log t)\leq16/\log 3<15$ by $j_t\leq t/3$. Since $s>1500$, we get $$|\xi-1|\leq e^{|\log\xi|}|\log\xi|<16/s.$$
+
+    The same estimate in~\eqref{eq:comparison} gives
+    \begin{equation}\label{eq:exponents}
+        \max\left\{\left|p-\frac{j_tE\log s}{R_t}\right|,\ \left|q-\frac{j_tA\log s}{R_t}\right|\right\}<\frac{24j_t}{s\log t}<0.015,
+    \end{equation}
+    where the last inequality uses $s>500t$ and $j_t\leq t/3$. The bounds~\eqref{eq:logbounds}, $R_t<4(\log t)^2$ and $\log s>\log t$ show that $(E\log s)/R_t$ and $(A\log s)/R_t$ both exceed $1/(12t\log t)$. Since $s>500t$, this lower bound exceeds $24/(s\log t)$. Hence $p$ and $q$ are positive integers.
+
+    Since $-\beta$ is a conjugate of $\theta_t$, $1+\beta$ is a conjugate of the unit $1-\theta_t$. Hence $\xi$ is a unit of $F$. We claim that $\xi\ne1$. Since $K_t$ is cubic and non-Galois, $\operatorname{Gal}(F/\Q)=\mathfrak{S}_3$. If $\theta_t^p=(1+\beta)^q$, the transposition fixing $-\beta$ and interchanging $\theta_t$ and $-v$ would give $(-v)^p=(1+\beta)^q$ as well. This is impossible since $v>\theta_t>0$ and $p>0$.
+
+    Composing the six automorphisms of $F/\Q$ with the inclusion into $\R$ gives all embeddings $\sigma:F\hookrightarrow\R$. Since $\xi-1$ is a nonzero algebraic integer, $1\leq|\Nm_{F/\Q}(\xi-1)|=\prod_\sigma|\sigma(\xi)-1|$. The factor $|\xi-1|$ from the inclusion is less than $16/s$. For a unit $\eta$ of $F$, write
+    \begin{equation}
+        \label{eq:relheight}
+        H_F(\eta)=\prod_\sigma\max\{1,|\sigma(\eta)|\}
+    \end{equation}
+    for its relative multiplicative height. By $|x-1|\leq2\max\{1,|x|\}$, the product of the remaining five factors of $|\Nm_{F/\Q}(\xi-1)|$ is at most $2^5H_F(\xi)$.
+
+    Of the three conjugates $-v,-\beta,\theta_t$ of $\theta_t$, only $-v$ and $\theta_t$ have absolute value greater than $1$. Each conjugate is the image of $\theta_t$ under two of the six embeddings of $F$. Since $v\beta\theta_t=1$, we obtain $H_F(\theta_t)=(v\theta_t)^2=\beta^{-2}=e^{2L}$. The images of $(1+\beta)^{-1}$ are $(1+v)^{-1}$, $(1+\beta)^{-1}$ and $-w^{-1}$, each twice. The two embeddings that send $(1+\beta)^{-1}$ to $-w^{-1}$ each give a factor $w^{-1}$ in the height product. Each of the other four factors equals $1$. Hence $H_F((1+\beta)^{-1})=w^{-2}=e^{2B}$. With $\ell_t=2(EL+AB)/R_t$, submultiplicativity and~\eqref{eq:exponents} give
+    \begin{equation}\label{eq:height}
+        \log H_F(\xi)\leq 2pL+2qB
+        < j_t\ell_t \log s+\frac{48j_t(L+B)}{s\log t}.
+    \end{equation}
+    The bounds $L+B<4\log t$, $j_t\leq t/3$ and $s>500t$ give $$\frac{48j_t(L+B)}{s\log t}<\frac{48(t/3)(4\log t)}{500t\log t}=0.128.$$ The bound $|\xi-1|<16/s$ and~\eqref{eq:height} now give
+    \begin{equation}\label{eq:normbound}
+        1\leq|\Nm_{F/\Q}(\xi-1)|\leq|\xi-1|\,2^5 H_F(\xi)<512e^{0.128}s^{j_t\ell_t-1}.
+    \end{equation}
+    To get a contradiction, it suffices to show that $1-j_t\ell_t>0.38$ and $\log s>17$, since $512e^{0.128}e^{-0.38\cdot17}<1$. For the first bound, write $\rho_1=A/L$ and $\rho_2=E/B$. Since $R_t=LB-AE>0$, we have $\rho_1\rho_2<1$ and $\ell_t=2(\rho_1+\rho_2)/(1-\rho_1\rho_2)$. As $t$ increases, both $\rho_1$ and $\rho_2$ decrease. The same holds for $\ell_t$. For $t=3$, the bounds $0.286<\beta<0.287$ and $0.198<w<0.199$ give $A_3/L_3<0.1454$ and $E_3/B_3<0.1563$, hence $\ell_3<0.62$. For integers $t$ with $3\leq t\leq500$, the identity $j_t=1$ gives $j_t\ell_t\leq\ell_3<0.62$. For integers $t>500$, both $\rho_1$ and $\rho_2$ are less than $1/(t\log t)$. Substitution gives $\ell_t<5/(t\log t)$ and $j_t\ell_t<5.05(\log t)/t<0.063$. In both cases $1-j_t\ell_t>1-0.62=0.38$.
+
+    For the second bound,~\eqref{eq:exponents} gives $\log s>(q-0.015)R_t/(j_tA)$. For integers $t$ with $4\leq t\leq500$, $j_t=1$ and $R_t/A\geq R_4/A_4>17.4$. For integers $t>500$, $R_t/(j_tA)>1/A>t$. In both cases $q\geq1$ gives $\log s>17$. For $t=3$, combining $1.37<E/A<1.40$ from~\eqref{eq:smallbounds} with~\eqref{eq:exponents} gives $|p-(E/A)q|<0.015(1+E/A)<0.036$. If $q=1$, these bounds would imply $1<p<2$, contradicting the integrality of $p$. Thus $q\geq2$, giving $\log s>(2-0.015)\,10.8>21$.
+
+    Since $512e^{0.128}<600$, $1-j_t\ell_t>0.38$, and $\log s>17$, the bound~\eqref{eq:normbound} gives
+    \[
+        1\leq|\Nm_{F/\Q}(\xi-1)|<600e^{-(1-j_t\ell_t)\log s}<600e^{-0.38\cdot17}<1.\qedhere
+    \]
+\end{proof}
+
+\section{Exceptional units in cubic orders}\label{sec:orders}
+
+Let $u$ be an exceptional unit in a number field $K$. Since the monic minimal polynomials of $u$ and $1-u$ have constant terms $\pm1$, the inverses $u^{-1}$ and $(1-u)^{-1}$ lie in $\Z[u]=\Z[1-u]$. Therefore, every associate $v$ of $u$ belongs to $\Z[u]$, and interchanging $u$ and $v$ gives $\Z[v]=\Z[u]$. If the primitive exceptional units of $K$ form a single orbit represented by $u$, then an order $R\subseteq\OK$ contains a primitive exceptional unit if and only if $\Z[u]\subseteq R$. In that case $R$ contains the whole orbit.
+
+\begin{proof}[Proof of Corollary~\ref{cor:counts}]
+    Each of the five discriminants in the statement occurs for exactly one cubic field up to isomorphism~\cite[\S\S B.3 and~B.4]{Cohen1993}. For a totally real non-Galois cubic field, Theorem~\ref{thm:main} gives either no exceptional units or one orbit of six. Suppose first that $K$ has negative discriminant. Nagell counted unordered pairs of units with sum one in these fields~\cite[\S1]{NagellType1970}. Counting both exceptional units in each pair gives twelve in the field of discriminant $-23$, six in the field of discriminant $-31$ and none in any other complex cubic field.
+
+    Now suppose that $K$ is cyclic. The map $u\mapsto(u-1,u)$ identifies exceptional units with ordered pairs of units $(x,y)$ satisfying $y-x=1$. For the fields of conductors $7,9,13,19$, Komatsu's lists for difference one~\cite[Theorem~5.1]{komatsu} consist of $7,3,2,2$ disjoint sets of six ordered pairs, respectively. This gives $42,18,12,12$ exceptional units in the four fields. The same theorem gives at most six in every other cyclic cubic field. A cyclic cubic field of conductor $c$ has discriminant $c^2$, giving the four positive discriminants in the statement.
+
+    To prove the part about proper orders, suppose that an order $R\subseteq\OK$ contains two distinct orbits. If $u$ represents either orbit, then $\Z[u]\subseteq R$, so the additive index $[\OK:R]$ divides $[\OK:\Z[u]]$. To prove $R=\OK$, it suffices to show that one orbit generates $\OK$ or that the two generated orders have coprime indices.
+
+    By Theorem~\ref{thm:main}, $K$ is cyclic or has negative discriminant. If one orbit comes from the family $f_t(X)$, let $t\geq-1$ be its normalized integer parameter and choose a root $u\in R$ of $f_t(X)$ in that orbit. If $t\geq3$, then $K=\Q[u]\simeq K_t$ would be totally real and non-Galois. Thus $-1\leq t\leq2$, and Section~\ref{sec:lattice} gives $\operatorname{disc}(f_t(X))\in\{-23,-31,49\}$. Since $\operatorname{disc}(f_t(X))=[\OK:\Z[u]]^2\operatorname{disc}(K)$, the squarefree discriminants $-23$ and $-31$ give $[\OK:\Z[u]]=1$. For $49$, an index greater than one would give field discriminant one, which is impossible for a cubic field. Thus $R$ contains $\Z[u]=\OK$. It remains to consider the case in which both orbits have norm pair $(-1,-1)$.
+
+    For an exceptional unit $u$ with norm pair $(-1,-1)$, choose $n\in\Z$ so that $g_n(X)$ is the minimal polynomial of $-u$, as in Section~\ref{sec:lattice}. The negatives of the three roots of $g_n(X)$ are $u,(1-u)^{-1},1-u^{-1}$. Their three inverses give the remaining associates and are the negatives of the roots of $g_{-n-3}(X)$, since $g_{-n-3}(X)=-X^3 g_n(1/X)$. Since exactly one of $n$ and $-n-3$ is at least $-1$, the orbit determines one normalized parameter. Conversely, the negatives of all three roots of $g_n(X)$ belong to a single orbit. Thus two orbits with the same normalized parameter coincide. If $c$ is the conductor of $K$, then $\operatorname{disc}(g_n(X))=(n^2+3n+9)^2$ and $\operatorname{disc}(K)=c^2$. Hence the orbit with parameter $n$ generates an order of index $(n^2+3n+9)/c$.
+
+    Both representatives generate the cyclic field $K$, which is therefore the splitting field of both polynomials. Hoshi proves Okazaki's classification of the distinct normalized parameters with the same splitting field~\cite[Theorem~1.4]{hoshi}. For these parameters, Ennola's Table~2.1 gives the indices of the orders generated by the roots~\cite[\S2]{Ennola1991}. For conductors $13$ and $19$, one of the two orders is maximal. For $c=7$ and $c=9$, it remains to consider pairs for which both generated orders are proper. For $c=7$, the parameters $5,12,1259$ give indices $7,27,61^3$, respectively. For $c=9$, the parameters $3,54$ give indices $3,7^3$, respectively. Within each list the indices are pairwise coprime. Since $[\OK:R]$ divides the indices of both generated orders, $[\OK:R]=1$ and $R=\OK$.
+\end{proof}
+
+\begin{corollary}\label{cor:orders}
+    Fix an integer $t\geq3$. Let $S_t=\Z[\theta_t]$ and $m_t=[\Ot:S_t]$ be its additive index in $\Ot$. For each positive divisor $\kappa$ of $m_t$, the order $S_t+\kappa\Ot$ has index $\kappa$ in $\Ot$, and its exceptional units are the six associates of $\theta_t$. These are all the orders in $K_t$ that contain exceptional units.
+\end{corollary}
+\begin{proof}
+    By Theorem~\ref{thm:main}, the six associates of $\theta_t$ are all the exceptional units of $K_t$. Since each generates $S_t$, an order $R$ in $K_t$ contains an exceptional unit if and only if $S_t\subseteq R$.
+
+    Ennola uses $j$ for the additive index $m_t=[\Ot:S_t]$. In Lemma~\ref{lem:regulator}, $j_t$ is the index of $\gp{-1,\theta_t,\theta_t-1}$ in $\Ot^\times$. Ennola gives an integral basis $1,\theta_t,\omega$ of $\Ot$ with $m_t\omega-\theta_t^2\in\Z+\Z \theta_t$~\cite[Lemma~2]{Ennola2004}. Thus $1,\theta_t,m_t\omega$ form a $\Z$-basis of $S_t$, and $\omega+S_t$ generates the cyclic additive group $\Ot/S_t$ of order $m_t$. For each $\kappa\mid m_t$, the unique subgroup of index $\kappa$ is generated by $\kappa(\omega+S_t)$. Its preimage $S_t+\kappa\Ot$ is a ring because $\kappa\Ot$ is an ideal of $\Ot$. These are all the intermediate orders.
+\end{proof}
+
+For a fixed integer $t\geq3$, the indices of orders in $K_t$ containing an exceptional unit are precisely the divisors of $m_t$. Which positive integers divide $m_t$ for at least one integer $t\geq3$?
+
+\begin{corollary}\label{cor:indices}
+    Let $\kappa$ be a positive integer. There exist an integer $t\geq3$ and an order $R$ in $K_t$ of index $[\Ot:R]=\kappa$ containing an exceptional unit if and only if $49\nmid \kappa$ and, for every prime $p\ne7$ dividing $\kappa$, the congruence $(T^2+3T-1)^2\equiv32\pmod p$ has a solution. Each such index occurs in infinitely many pairwise nonisomorphic fields $K_t$.
+\end{corollary}
+\begin{proof}
+    By Corollary~\ref{cor:orders}, $\Ot$ contains an order of index $\kappa$ with an exceptional unit if and only if $\kappa\mid m_t$. For a prime $p$ and a positive integer $n$, let $v_p(n)$ denote the exponent of $p$ in $n$. If $p\ne7$ divides $\Delta(t)$, Ennola's ramification formula gives $v_p(\operatorname{disc}(K_t))\in\{0,1\}$~\cite[Proposition~3.1(i)]{Ennola1991}. If $p\nmid\Delta(t)$, the field discriminant is also prime to $p$. Taking valuations in $\Delta(t)=\operatorname{disc}_X(f_t(X))=m_t^2\operatorname{disc}(K_t)$ gives $v_p(\Delta(t))=2v_p(m_t)+v_p(\operatorname{disc}(K_t))$. Since $v_p(\operatorname{disc}(K_t))\in\{0,1\}$ for $p\ne7$, $v_p(m_t)=\lfloor v_p(\Delta(t))/2\rfloor$. At $p=7$, Ennola~\cite[Lemma~1]{Ennola2004} gives $v_7(m_t)=1$ if $t\equiv23\pmod{49}$ and $v_7(m_t)=0$ otherwise. Thus if $\kappa\mid m_t$, then $49\nmid \kappa$ and $t$ is a root of $\Delta(T)$ modulo every prime $p\ne7$ dividing $\kappa$.
+
+    Conversely, suppose that $49\nmid \kappa$ and the congruence $(T^2+3T-1)^2\equiv32\pmod p$ has a solution for every prime $p\ne7$ dividing $\kappa$. Since $\Delta(T)$ has no root modulo $2$, $\kappa$ is odd. The quartic polynomial $\Delta(T)=(T^2+3T-1)^2-32$ has discriminant $\operatorname{disc}_T(\Delta(T))=-2^{14}\cdot7^3$. For each prime $p\ne7$ dividing $\kappa$, let $e=v_p(\kappa)$. To obtain $p^e\mid m_t$, it suffices to impose $p^{2e}\mid\Delta(t)$. Since $p\nmid\operatorname{disc}_T(\Delta(T))$, every root of $\Delta(T)$ modulo $p$ is simple. Louboutin lifts such roots modulo $p^2$~\cite[\S1]{Louboutin2021}. Choose one such root and lift it by Hensel's lemma to a root modulo $p^{2e}$. For every integer $t\geq3$ in the lifted class, $p^{2e}\mid\Delta(t)$ and hence $p^e\mid m_t$.
+
+    If $7\mid \kappa$, then $v_7(\kappa)=1$ since $49\nmid \kappa$. The remaining requirement for $\kappa\mid m_t$ is $7\mid m_t$, which, by Ennola's formula for $v_7(m_t)$, is equivalent to $t\equiv23\pmod{49}$.
+
+    The moduli $p^{2v_p(\kappa)}$ for the primes $p\mid \kappa$ are pairwise coprime and have product $\kappa^2$. The Chinese remainder theorem therefore gives one residue class modulo $\kappa^2$ satisfying all the chosen congruences (all integers if $\kappa=1$). Every integer $t\geq3$ in this class satisfies $\kappa\mid m_t$. There are infinitely many such $t$, and the corresponding fields $K_t$ are pairwise nonisomorphic by Theorem~\ref{thm:main}.
+\end{proof}
+
+For example, $\Delta(4139)=7^3\cdot23^2\cdot22063\cdot73417$ and $4139\equiv23\pmod{49}$. The local index formulas give $m_{4139}=7\cdot23=161$. By Corollary~\ref{cor:orders}, the orders in $K_{4139}$ with exceptional units have indices $1,7,23,161$.
+
+
+\section{Primitive exceptional units in fields of unit rank two}\label{sec:rank-two}
+
+%Lemma~\ref{lem:nearest-power} gives the comparison needed for the finiteness part of Theorem~\ref{thm:rank-two}. Lemma~\ref{lem:rank-two-families} supplies the four families for its second part.
+
+%Niklasch~\cite[\S\S4.1 and~5.3]{Niklasch1995} outlined the use of regulator and gap estimates in parametric families. For a family of quartic fields of signature $(2,1)$, Niklasch and Smart~\cite{NiklaschSmart1998} determined the exceptional units in a specified subgroup of the unit group.
+
+Let $K$ have unit rank two and signature $(r_1,r_2)$. By Dirichlet's unit theorem, $r_1+r_2=3$, so $K$ has three archimedean places and degree $d=3+r_2\leq6$. For each place $i$, choose a representing embedding $\sigma_i$ and write $d_i=1$ at a real place and $d_i=2$ at a complex place. For a unit $u$, write
+\[
+    \lambda_{K,i}(u)=d_i\log|\sigma_i(u)|,\qquad \lambda_K(u)=(\lambda_{K,i}(u))_i.
+\]
+The coordinates sum to zero. With the embeddings ordered as in Section~\ref{sec:lattice}, we indeed have $\lambda_{K_t}=\lambda_t$. For $\gamma\in K^\times$, write $H(\gamma)=d\,h(\gamma)$ for its scaled logarithmic height, where $h$ is the absolute logarithmic Weil height. For a unit $\eta$, we have $H(\eta)=\log H_K(\eta)=\sum_i\max\{0,\lambda_{K,i}(\eta)\}$, where $H_K(\eta)$ is the same product as in~\eqref{eq:relheight} taken over all embeddings of $K$ into $\mathbb C$. In a fixed field, write $\eta_i=\sigma_i(\eta)$ and $\lambda_i=\lambda_{K,i}$.
+
+In the rank-two arguments here and in Section~\ref{sec:lenstra}, we label the three places relative to an exceptional unit $\gamma$ with $H(\gamma)\geq50$. We write $\infty$ and $0$ for the places where $\lambda_i(\gamma)$ is largest and smallest, respectively, and $1$ for the remaining place. Once the labels are chosen for $\gamma$, subscripts on other elements of $K$ refer to the same places.
+
+\begin{lemma}\label{lem:rank-two-places}
+    Let $\gamma$ be an exceptional unit with $H(\gamma)\geq50$. Both $\lambda_\infty(\gamma)$ and $-\lambda_0(\gamma)$ lie in $(H(\gamma)-1,H(\gamma)]$. At place $1$,
+    \[
+        \tfrac12 e^{-\lambda_\infty(\gamma)}\leq |1-\gamma_1|^{d_1}\leq2e^{-\lambda_\infty(\gamma)},\qquad |\lambda_1(\gamma)|\leq8e^{-\lambda_\infty(\gamma)/2}.
+    \]
+\end{lemma}
+\begin{proof}
+    Since the coordinates sum to zero, $\lambda_\infty(\gamma),-\lambda_0(\gamma)\geq H(\gamma)/2$. Thus $|\gamma_\infty|^{-1},|\gamma_0|\leq e^{-H(\gamma)/4}<1/16$. The norm of $1-\gamma$ gives
+    \[
+        |1-\gamma_1|^{d_1}=\frac{e^{-\lambda_\infty(\gamma)}}{|1-\gamma_\infty^{-1}|^{d_\infty}|1-\gamma_0|^{d_0}}.
+    \]
+    The two bases in the denominator lie between $15/16$ and $17/16$, with total exponent at most four. This gives the bounds for $|1-\gamma_1|^{d_1}$. Now $|1-\gamma_1|\leq2e^{-\lambda_\infty(\gamma)/d_1}$ and $\bigl|\log|\gamma_1|\bigr|\leq2|1-\gamma_1|$, hence $|\lambda_1(\gamma)|\leq8e^{-\lambda_\infty(\gamma)/2}<1$. By the height formula, the larger of $\lambda_\infty(\gamma)$ and $-\lambda_0(\gamma)$ equals $H(\gamma)$, and the two differ by $|\lambda_1(\gamma)|<1$.
+\end{proof}
+
+At the places $\infty,0,1$, respectively, $\gamma$ is large, close to zero and close to one. Inversion exchanges $0,\infty$ and complementation exchanges $0,1$. If every associate of $\gamma$ has height at least $50$, the six associates realize all six labelings of the three places. Each of the six maps in~\eqref{eq:orbit} changes $H$ by at most $d\log2$, since inversion preserves $h$ and complementation changes it by at most $\log2$.
+
+\begin{lemma}\label{lem:nearest-power}
+    Let $a,b$ be exceptional units that give the same labels to the three places. Write $A=\lambda_\infty(a)$, $B=\lambda_\infty(b)$ and assume $50\leq A\leq B$. Let $m$ be a nearest integer to $B/A$. If $m\leq e^{A/8}$, then $a=b$.
+\end{lemma}
+\begin{proof}
+    Set $q=b/a^m$. Since $m$ is nearest to $B/A$, it minimizes $|B-jA|$ over $j\in\Z$, giving $|\lambda_\infty(q)|=|B-mA|\leq A/2$. We will use the place where $a$ and $b$ are close to $1$ to show that $\Nm_{K/\Q}(1-q)=0$. At that place Lemma~\ref{lem:rank-two-places} gives $|\lambda_1(q)|\leq8(1+m)e^{-A/2}<1$. Since the coordinates sum to zero, $H(q)\leq|\lambda_\infty(q)|+|\lambda_1(q)|\leq A/2+1$.
+
+    Write $t=|a_1-1|\leq2e^{-A/d_1}$. We have $mt\leq2e^{-3A/8}<1/4$. For $1\leq j\leq m$, the geometric sum gives $|a_1^j-1|\leq jt(1+t)^{j-1}\leq2mt$. Also $|a_1|^m\geq(1-t)^m\geq1-mt>3/4$, giving $|a_1|^{-m}<4/3$. Together with $|b_1-1|\leq2e^{-B/d_1}$, these bounds give $|1-q_1|=|a_1^m-b_1|/|a_1|^m\leq12m e^{-A/d_1}$. At the other two places use $|1-q_i|\leq2\max\{1,|q_i|\}$. Multiplying over the three places gives
+    \begin{align*}
+        |\Nm_{K/\Q}(1-q)| & \leq (12m e^{-A/d_1})^{d_1}\,2^{d-d_1}e^{H(q)}  \\
+                          & \leq 2^6(12m)^2 e^{-A+H(q)}\leq9216e^{1-A/4}<1.
+    \end{align*}
+    This norm is an integer. Hence $q=1$, $b=a^m$ and $B=mA$. If $m\geq2$, the upper bound for $|1-b_1|$ and the lower bound for $|1-a_1|$ from Lemma~\ref{lem:rank-two-places} give $|b_1-1|/|a_1-1|\leq4e^{-(B-A)/d_1}<1$. For $0\leq j<m$, the inequality $|a_1^j-1|<1/2$ gives $\operatorname{Re}(a_1^j)>1/2$. Thus $(b_1-1)/(a_1-1)=1+a_1+\cdots+a_1^{m-1}$ has real part greater than $m/2$, contradicting the bound on its absolute value. Thus $m=1$ and $a=b$.
+\end{proof}
+
+To bound the height of a second primitive exceptional unit, we use Bugeaud and Gy{\H{o}}ry's estimate for the ordinary unit equation~\cite[\S2]{BugeaudGyory1996}. Apply the estimate with $S=S_\infty$ to $u+(1-u)=1$. Both coefficients have multiplicative height $1$, so we may take the coefficient-height bound to be $e$. Taking logarithms of the resulting bound gives, for every exceptional unit $u$,
+\begin{equation}\label{eq:unit-height}
+    \max\{h(u),h(1-u)\}\ll R_K\max\{1,\log R_K\}.
+\end{equation}
+Here $R_K$ is the field regulator. Bugeaud and Gy{\H{o}}ry's positive lower bound $\delta_K$ for $d\,h(\alpha)$ on nontorsion elements $\alpha\in K^\times$ may be chosen in terms of $d$ alone~\cite[\S3]{BugeaudGyory1996}. Since $3\leq d\leq6$, the implied constant is absolute.
+
+Niklasch records the bounds $C_2(4,2)\geq6$ and $C_2(5,2)\geq6$ and describes a construction in degree six~\cite[\S5]{Niklasch1997}. For a family of quartic fields of signature $(2,1)$, Niklasch and Smart~\cite{NiklaschSmart1998} showed that an explicit subgroup of finite index in the unit group contains exactly one orbit of exceptional units for all but one parameter. We give families in all four degrees. The upper bound in Theorem~\ref{thm:rank-two} will apply to every field of unit rank two.
+
+\begin{lemma}\label{lem:rank-two-families}
+    For each $d\in\{3,4,5,6\}$, there are infinitely many pairwise nonisomorphic number fields of degree $d$ and unit rank two whose rings of integers contain a primitive exceptional unit.
+\end{lemma}
+\begin{proof}
+    In degree three, the totally real fields $K_t=\Q[\theta_t]$ are pairwise nonisomorphic for $t\geq3$ by Theorem~\ref{thm:main}. Their generators $\theta_t$ are exceptional units since $f_t(0)=f_t(1)=-1$.
+
+    In degree four, let $b$ be the larger root of $X^2-kX+1$, where $k\geq5$ is an integer. The discriminant $k^2-4$ lies strictly between $(k-1)^2$ and $k^2$. Hence $\Q[b]$ is real quadratic. Its two embeddings send $b$ to $b>4$ and $b^{-1}<1/4$. The discriminant $1-4b$ of $X^2-X+b$ is therefore negative at one real place and positive at the other. The quadratic is irreducible over $\Q[b]$, and adjoining a root $u$ gives signature $(2,1)$.
+
+    In degree five, fix a positive even integer $k$ and consider the quintic
+    \[
+        G_k(X)=X^5-X^2+1+kX^2(X-1)^2.
+    \]
+    The reduction of $G_k$ modulo $2$ is $X^5+X^2+1$. It has no root in $\mathbb F_2$ and has remainder $1$ modulo $X^2+X+1$, the only monic irreducible quadratic over $\mathbb F_2$. A reducible quintic would have a factor of degree at most two. Thus $G_k$ is irreducible. For $0\leq x<1$, we have $1-x^2>0$, and for $x\geq1$, we have $x^5\geq x^2$. Hence $G_k(x)>0$ for $x\geq0$. The coefficients of $G_k(-s)=-s^5+ks^4+2ks^3+(k-1)s^2+1$ have exactly one sign change. Descartes' rule gives one negative real root of $G_k$, hence signature $(1,2)$. Since $G_k(0)=G_k(1)=1$, each root $u$ is a primitive exceptional unit of $\Q[u]$.
+
+    In degree six, let $b$ be the real root of $X^3-kX^2-1$, where $k\geq1$ is an integer. The cubic has no rational root and has discriminant $-4k^3-27<0$. Its unique real root exceeds $k$, since the polynomial takes the value $-1$ at $k$. Thus $1-4b$ is negative at the only real place of $\Q[b]$. Adjoining a root $u$ of $X^2-X+b$ gives a quadratic extension of $\Q[b]$ with no real place, hence signature $(0,3)$.
+
+    In the quartic and sextic families, $b=u(1-u)$ implies $\Q[b,u]=\Q[u]$. The two roots $u,1-u$ are algebraic integers with relative norm $b$, a unit because its monic minimal polynomial has constant term $\pm1$. Thus $u$ is a primitive exceptional unit in both constructions.
+
+    In a fixed field of unit rank two, equation~\eqref{eq:unit-height} and Northcott's theorem~\cite[Theorem~1.6.8]{BombieriGubler2006} give only finitely many exceptional units $u$ and hence only finitely many values $u(1-u)$. In the quintic family, the minimal polynomials of $u$ are distinct as $k$ varies. In each of the quartic and sextic families, the same holds for the minimal polynomials of $b=u(1-u)$. Each field isomorphism class therefore occurs for only finitely many values of $k$ in each of these three families. Since each parameter ranges over an infinite set, the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank-two}]
+    Suppose the finiteness statement fails. Choose a sequence of pairwise nonisomorphic fields of unit rank two and, in each field, two distinct orbits of primitive exceptional units. Each associate in either orbit generates the field. Since the degrees are at most six, Northcott's theorem implies that the least height among the twelve associates tends to infinity along the sequence. We may therefore choose representatives $a,b$ from the two orbits with matching place labels, ordered by $A=\lambda_\infty(a)\leq \lambda_\infty(b)=B$.
+
+    Retain the coordinates at $\infty,1$ in the logarithmic vectors of $a,1-a$. The resulting two columns have determinant $-A^2+O(A)$. Indeed Lemma~\ref{lem:rank-two-places} gives $\lambda_1(a)=O(e^{-A/2})$ and $\lambda_1(1-a)=-A+O(1)$, while $\lambda_\infty(1-a)=A+d_\infty\log|1-a_\infty^{-1}|=A+O(1)$. The projected unit lattice has covolume $R_K$ by Dirichlet's unit theorem. The determinant is a nonzero multiple of $R_K$ for large $A$, giving $R_K\ll A^2$. By~\eqref{eq:unit-height}, $B\leq d\,h(b)\ll A^2\log A$. A nearest integer to $B/A$ is eventually less than $e^{A/8}$. Lemma~\ref{lem:nearest-power} now gives $a=b$, contrary to the choice of distinct orbits.
+
+    In each degree $d=3,4,5,6$, Lemma~\ref{lem:rank-two-families} gives infinitely many pairwise nonisomorphic fields with a primitive exceptional unit. The first part of the theorem shows that only finitely many of these fields have a second primitive orbit. Each orbit has six members by~\eqref{eq:orbit}, since a primitive unit has degree $d\geq3$. Thus infinitely many fields have exactly six primitive exceptional units, proving $C_2(d,2)=6$.
+\end{proof}
+
+
+
+\section{The Lenstra constant in unit rank at most two}\label{sec:lenstra}
+
+We call an exceptional set \emph{normalized} if it contains $0$ and $1$. Given distinct elements $a,b$ of an exceptional set, the map $x\mapsto(x-a)/(b-a)$ sends $a,b$ to $0,1$. The difference of the images of distinct $x,y$ is $(x-y)/(b-a)$, again a unit. Every element other than $0,1$ of a normalized exceptional set is an exceptional unit.
+
+If $F\subseteq K$, then $F\cap\OK^\times=\mathcal O_F^\times$, since a unit and its inverse are both integral. Thus a subset of $\mathcal O_F$ is exceptional in $F$ if and only if it is exceptional in $K$. In particular, $M(F)\leq M(K)$.
+
+\begin{lemma}\label{lem:low-rank-exceptional}
+    In a fixed algebraic closure $\overline{\Q}$, let $\mathcal E_{\leq1}$ be the set of exceptional units belonging to number fields of unit rank at most one. Every $u\in\mathcal E_{\leq1}$ satisfies $h(u)\leq2\log2$, and $\mathcal E_{\leq1}$ is finite.
+\end{lemma}
+\begin{proof}
+    Such a field has at most two archimedean places and degree at most four. For any conjugate $z$ of $u$, at most one of $z,1-z,z^{-1}$ has modulus below $1/2$. Indeed, if $|z|<1/2$ or $|z|>2$, then $|1-z|>1/2$.
+
+    Hence some $y\in\{u,1-u,u^{-1}\}$ has modulus at least $1/2$ at every archimedean place. Since $y$ is a unit, $h(y)=h(y^{-1})\leq\log2$. The inequality $h(1-y)\leq h(y)+\log2$ gives $h(u)\leq2\log2$ in all three cases. Finiteness follows from Northcott's theorem~\cite[Theorem~1.6.8]{BombieriGubler2006}.
+\end{proof}
+
+\begin{lemma}\label{lem:unit-difference}
+    Let $0,1,u,v$ be four distinct elements of an exceptional set in a field $K$ of unit rank two. If $H(v)\geq56$, then $H(v)\leq2H(u)+10$.
+\end{lemma}
+\begin{proof}
+    Suppose $H(v)>2H(u)+10$. At the places labeled for $v$, Lemma~\ref{lem:rank-two-places} gives $\lambda_\infty(v),-\lambda_0(v)\geq H(v)-1$ and $\lambda_1(1-v)\leq-H(v)+2$. Since $|\lambda_i(\eta)|\leq H(\eta)$ for any unit $\eta$, we have $|v_\infty|>2|u_\infty|$ and $|u_0|>2|v_0|$. At place $1$, the weighted logarithm of $|1-u_1|/|1-v_1|$ is at least $H(v)-2-H(1-u)>2\log2$, since $H(1-u)\leq H(u)+d\log2$ and $d\leq6$. Thus $|1-u_1|>2|1-v_1|$. Writing $v_1-u_1=(1-u_1)-(1-v_1)$ at place $1$ and applying the reverse triangle inequality at all three places gives
+    \begin{align*}
+        1=|\Nm_{K/\Q}(v-u)| & \geq 2^{-d}|v_\infty|^{d_\infty}|u_0|^{d_0}|1-u_1|^{d_1} \\
+                            & \geq 2^{-d}\exp\bigl(H(v)-1-H(u)-H(1-u)\bigr)>1,
+    \end{align*}
+    since $1+2d\log2<10$.
+\end{proof}
+
+\begin{lemma}\label{lem:primitive-vertex}
+    Suppose that $K$ is a number field of unit rank two and that every proper subfield of $K$ has unit rank at most one. If a normalized exceptional set with at least four elements contains a primitive element, then $K$ contains a primitive exceptional unit $\gamma$ with $H(\gamma)\leq56$. In particular, $\log|\operatorname{disc}(K)|<581$.
+\end{lemma}
+\begin{proof}
+    Choose distinct members $0,1,u,v$ with $u$ primitive. Write $w=u/v$. Both $1-w=(v-u)/v$ and $u-w=w(v-1)$ are units, hence $0,1,u,w$ also form an exceptional set~\cite[\S2.3]{LeutbecherMartinet1982}. Suppose every primitive exceptional unit has height $H>56$. If $t\in\{v,w\}$ were imprimitive, Lemma~\ref{lem:low-rank-exceptional} applied in $\Q[t]$ would give $h(t)\leq2\log2$. Measured in $K$, this gives $H(t)=d\,h(t)\leq2d\log2$. Since $H(u)>56$, Lemma~\ref{lem:unit-difference} gives $H(u)\leq2H(t)+10\leq4d\log2+10<56$, a contradiction. Thus both factors of $u=vw$ are primitive.
+
+    For each $t\in\{v,w\}$, Lemma~\ref{lem:unit-difference} gives $\max\{H(u),H(t)\}\leq2\min\{H(u),H(t)\}+10$. Now choose associates of $u,t$ with matching labels. Their heights exceed $56$ by primitivity. Each height changes by at most $d\log2$, so the maximum can rise by at most $d\log2$ and twice the minimum can fall by at most $2d\log2$. Their large-place logarithms $A\leq B$ therefore satisfy $A>55$ and $B\leq2(A+1)+10+3d\log2<5A/2$. A nearest integer to $B/A$ is $1$ or $2$, and Lemma~\ref{lem:nearest-power} identifies the two associates. Consequently $v=g_1(u)$ and $w=g_2(u)$ for two maps in~\eqref{eq:orbit}.
+
+    Now $u=g_1(u)g_2(u)$ since $u=vw$. At $X=2$, the six maps take values in $\{-1,1/2,2\}$, and no product of two of these values equals $2$. Clearing denominators in $X-g_1(X)g_2(X)$ gives a nonzero integer polynomial of degree at most three. Its coefficients have absolute sum at most $2^2+2^2=8$, since each numerator and denominator in~\eqref{eq:orbit} has coefficient absolute sum at most two. Since $u$ generates $K$, the polynomial relation gives $d\leq3$. A field of unit rank two has at least three archimedean places, so $d=3$. Cauchy's root bound gives $|\sigma_i(u)|\leq9$ at every place, hence $H(u)\leq3\log9<56$, a contradiction.
+
+    Choose a primitive exceptional unit $\gamma$ with $H(\gamma)\leq56$. The field discriminant divides the discriminant of the minimal polynomial of $\gamma$. For two conjugates $z,z'$ of $\gamma$, we have $|z-z'|\leq2\max\{1,|z|\}\max\{1,|z'|\}$. In the product of the squared bounds, each conjugate occurs in $d-1$ pairs. Hence
+    \[
+        \log|\operatorname{disc}(K)|\leq d(d-1)\log2+2(d-1)H(\gamma)\leq30\log2+560<581. \qedhere
+    \]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lenstra}]
+    For quadratic fields and cubics of signature $(1,1)$, Lenstra~\cite[(3.9) and~(3.10)]{Lenstra1977} deduces from Nagell's classification that $M(\Q[\sqrt5])=4$, $M(F_{-23})=5$ and $M(K)\leq3$ otherwise. For totally real cubics, Martinet's corrected theorem gives $M(F_{49})=7$ and $M(K)\leq3$ otherwise~\cite{Martinet2013Erratum}. Since $M(\Q)=2$, this proves the statement in degrees at most three.
+
+    Suppose $[K:\Q]\geq4$. The rank bound gives $[K:\Q]\leq6$, so every nontrivial proper subfield is quadratic or cubic. If $K$ has a proper subfield $F$ of unit rank two, then $F$ is totally real cubic, $[K:F]=2$ and $K$ has signature $(0,3)$. Thus $K$ is a sextic CM-field, that is, a totally imaginary quadratic extension of the totally real field $F$. If $M(K)\geq4$, Leutbecher and Martinet~\cite[\S6.1.4]{LeutbecherMartinet1982} give $M(K)=M(F)$, and the totally real cubic case gives $F\simeq F_{49}$ and $M(K)=7$. If $M(K)\leq3$, monotonicity excludes $F_{49}$, $F_{-23}$ and $\Q[\sqrt5]$ as subfields of $K$, since their Lenstra constants are $7,5,4$, respectively.
+
+    Now suppose $K$ has no proper subfield of unit rank two. If $M(K)\geq4$, choose a normalized exceptional set $S$ of size $M(K)$. If $S$ contains a primitive element, Lemma~\ref{lem:primitive-vertex} in rank two or Lemma~\ref{lem:low-rank-exceptional} in lower rank gives a primitive exceptional unit of bounded height. By Northcott's theorem only finitely many field classes arise in this way.
+
+    If $S$ has no primitive element, each element of $S\setminus\{0,1\}$ lies in $\mathcal E_{\leq1}$. Although these elements could generate $K$ together, the finite set $\{0,1\}\cup\mathcal E_{\leq1}$ has only finitely many subsets, and hence gives only finitely many fields $\Q[S]$. After excluding those field classes as possible $K$, the field $F=\Q[S]$ is proper in $K$. Since $S$ is exceptional in $\mathcal O_F$, monotonicity gives $M(K)=|S|\leq M(F)\leq M(K)$.
+
+    Thus, outside finitely many isomorphism classes, $M(K)\geq4$ implies that $K$ contains a subfield $F$ isomorphic to $F_{49}$, $F_{-23}$, or $\Q[\sqrt5]$, with $M(K)=M(F)$. Each inclusion gives the corresponding lower bound on $M(K)$. The two cubic fields have compositum of degree nine, since $F_{49}$ is cyclic and $F_{-23}$ is non-Galois. The composita of $\Q[\sqrt5]$ with $F_{49}$ and $F_{-23}$ have signatures $(6,0)$ and $(2,2)$, respectively. Each has unit rank greater than two. Thus at most one of the three distinguished subfields can occur in $K$, which proves the theorem.
+\end{proof}
+
+\bibliographystyle{alpha}
+\begingroup
+\raggedright
+\bibliography{references}
+\endgroup
+\end{document}
