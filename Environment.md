@@ -40,14 +40,14 @@ Run the named targets from the project root. A bare `./scripts/build.ps1` select
 ./scripts/build.ps1 -Manuscript weighted
 ~~~
 
-The builder writes timestamped runs under `build/`, with source and PDF hashes, tool versions, commands and warnings in `build-record.json`. The `affine`, `nagell` and `weighted` targets use `build/affine-pairs-of-minimizing-units/`, `build/nagell-exceptional-units/` and `build/weighted-unit/`, respectively. Supply `-Source` for a journal or archived TeX file and `-OutputDirectory` for a separate root below `build/`. Use `-UpdatePdf` when the task calls for replacing the PDF beside the source.
+The builder writes timestamped runs and records the inputs, tool versions, warnings and hashes in `build-record.json`. A named working draft uses `build/<article-name>/`, where `<article-name>` is its TeX filename without the extension. Use `-Source` for a journal or archived TeX file. These builds use `build/manuscript/<article-name>/` by default. Supply `-OutputDirectory` to choose a separate root below `build/`, or `-UpdatePdf` to replace the PDF beside the source.
 
 ### Minimizing-unit manuscript build
 
 The `affine` working draft uses the shared BibTeX database. The journal copy contains an embedded numbered bibliography.
 
 ~~~powershell
-./scripts/build.ps1 -Source 'Submission/Research-in-Number-Theory-Affine-Pairs/affine-pairs-of-minimizing-units.tex' -OutputDirectory 'build/journal-affine'
+./scripts/build.ps1 -Source 'Submission/the-conjectures-of-godwin-and-ennola-on-units-in-totally-real-cubic-fields/the-conjectures-of-godwin-and-ennola-on-units-in-totally-real-cubic-fields.tex'
 ~~~
 
 ### Nagell exceptional-unit manuscript build
@@ -55,7 +55,7 @@ The `affine` working draft uses the shared BibTeX database. The journal copy con
 The `nagell` working draft uses the shared BibTeX database. The journal copy contains its own bibliography in the TeX file.
 
 ~~~powershell
-./scripts/build.ps1 -Source 'Submission/Research-in-Number-Theory/nagell-exceptional-units.tex' -OutputDirectory 'build/journal-nagell'
+./scripts/build.ps1 -Source 'Submission/exceptional-units-in-cubic-fields-and-fields-of-unit-rank-two/exceptional-units-in-cubic-fields-and-fields-of-unit-rank-two.tex'
 ~~~
 
 ### Functiones et Approximatio submission build
@@ -63,7 +63,7 @@ The `nagell` working draft uses the shared BibTeX database. The journal copy con
 Use the bibliography beside the journal TeX. The journal copy uses BibTeX `plain`.
 
 ~~~powershell
-./scripts/build.ps1 -Source 'Submission/Functiones-et-Approximatio/weighted_unit_manuscript.tex' -OutputDirectory 'build/journal-weighted'
+./scripts/build.ps1 -Source 'Submission/weighted-unit-equations-and-doubly-twisted-thue-equations/weighted-unit-equations-and-doubly-twisted-thue-equations.tex'
 ~~~
 
 ## Rendering and mathematical checks

@@ -10,21 +10,22 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$draftNames = @{
+    affine = 'the-conjectures-of-godwin-and-ennola-on-units-in-totally-real-cubic-fields'
+    nagell = 'exceptional-units-in-cubic-fields-and-fields-of-unit-rank-two'
+    weighted = 'weighted-unit-equations-and-doubly-twisted-thue-equations'
+}
 if (-not $Source) {
-    $Source = switch ($Manuscript) {
-        'affine' { 'Draft/the-conjectures-of-godwin-and-ennola-on-units-in-totally-real-cubic-fields.tex' }
-        'nagell' { 'Draft/exceptional-units-in-cubic-fields-and-fields-of-unit-rank-two.tex' }
-        'weighted' { 'Draft/weighted-unit-equations-and-doubly-twisted-thue-equations.tex' }
-    }
+    $Source = "Draft/$($draftNames[$Manuscript]).tex"
 }
 $sourcePath = [IO.Path]::GetFullPath((Join-Path $projectRoot $Source))
+$sourceDirectory = Split-Path -Parent $sourcePath
 $jobName = [IO.Path]::GetFileNameWithoutExtension($sourcePath)
 if (-not $OutputDirectory) {
-    $OutputDirectory = switch ($jobName) {
-        { $_ -in 'the-conjectures-of-godwin-and-ennola-on-units-in-totally-real-cubic-fields', 'affine-pairs-of-minimizing-units' } { 'build/affine-pairs-of-minimizing-units' }
-        { $_ -in 'exceptional-units-in-cubic-fields-and-fields-of-unit-rank-two', 'nagell-exceptional-units' } { 'build/nagell-exceptional-units' }
-        { $_ -in 'weighted-unit-equations-and-doubly-twisted-thue-equations', 'weighted_unit_manuscript' } { 'build/weighted-unit' }
-        default { "build/manuscript/$jobName" }
+    $OutputDirectory = if ($sourceDirectory -eq (Join-Path $projectRoot 'Draft') -and $jobName -in $draftNames.Values) {
+        "build/$jobName"
+    } else {
+        "build/manuscript/$jobName"
     }
 }
 $outputRoot = [IO.Path]::GetFullPath((Join-Path $projectRoot $OutputDirectory))
@@ -36,7 +37,6 @@ if (-not $sourcePath.StartsWith($projectRoot + [IO.Path]::DirectorySeparatorChar
     throw 'Source must be inside this project.'
 }
 if (-not (Test-Path -LiteralPath $sourcePath -PathType Leaf)) { throw "Missing source: $sourcePath" }
-$sourceDirectory = Split-Path -Parent $sourcePath
 $sourceText = Get-Content -LiteralPath $sourcePath -Raw
 $activeSource = [regex]::Replace($sourceText, '(?m)(?<!\\)%.*$', '')
 if ($activeSource -match '\\(?:input|include)\s*\{') {

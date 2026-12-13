@@ -6,11 +6,11 @@ Project Archive contains three manuscripts by Junyu Lu on units in number fields
 
 | Build target | Working draft | Journal package |
 | --- | --- | --- |
-| `affine` | [The conjectures of Godwin and Ennola on units in totally real cubic fields](Draft/the-conjectures-of-godwin-and-ennola-on-units-in-totally-real-cubic-fields.tex) | [Research in Number Theory](Submission/Research-in-Number-Theory-Affine-Pairs/README.md) |
-| `nagell` | [Exceptional units in cubic fields and fields of unit rank two](Draft/exceptional-units-in-cubic-fields-and-fields-of-unit-rank-two.tex) | [Research in Number Theory](Submission/Research-in-Number-Theory/README.md) |
-| `weighted` | [Weighted unit equations and doubly twisted Thue equations](Draft/weighted-unit-equations-and-doubly-twisted-thue-equations.tex) | [Functiones et Approximatio](Submission/Functiones-et-Approximatio/README.md) |
+| `affine` | [The conjectures of Godwin and Ennola on units in totally real cubic fields](Draft/the-conjectures-of-godwin-and-ennola-on-units-in-totally-real-cubic-fields.tex) | [Research in Number Theory](Submission/the-conjectures-of-godwin-and-ennola-on-units-in-totally-real-cubic-fields/README.md) |
+| `nagell` | [Exceptional units in cubic fields and fields of unit rank two](Draft/exceptional-units-in-cubic-fields-and-fields-of-unit-rank-two.tex) | [Research in Number Theory](Submission/exceptional-units-in-cubic-fields-and-fields-of-unit-rank-two/README.md) |
+| `weighted` | [Weighted unit equations and doubly twisted Thue equations](Draft/weighted-unit-equations-and-doubly-twisted-thue-equations.tex) | [Functiones et Approximatio](Submission/weighted-unit-equations-and-doubly-twisted-thue-equations/README.md) |
 
-The working drafts share [Draft/references.bib](Draft/references.bib). Each journal copy keeps its own bibliography, style and declarations. The repository contains the inputs for all six builds and the weighted verification programs.
+The working drafts share [Draft/references.bib](Draft/references.bib). Each journal package uses the working draft's title-based filename and records its venue in its README. Each journal copy keeps its own bibliography, style and declarations. The repository contains the inputs for all six builds and the weighted verification programs.
 
 ## Working with the project
 

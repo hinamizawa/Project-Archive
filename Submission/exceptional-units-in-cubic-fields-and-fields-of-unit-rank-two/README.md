@@ -1,9 +1,11 @@
-# Research in Number Theory submission copy
+# Exceptional units in cubic fields and fields of unit rank two
+
+Journal package for *Research in Number Theory*.
 
 ## Files for Editorial Manager
 
-- Local compiled PDF `nagell-exceptional-units.pdf`
-- [Self-contained LaTeX manuscript](nagell-exceptional-units.tex)
+- Local compiled PDF `exceptional-units-in-cubic-fields-and-fields-of-unit-rank-two.pdf`
+- [Self-contained LaTeX manuscript](exceptional-units-in-cubic-fields-and-fields-of-unit-rank-two.tex)
 - Local cover letter `cover_letter.txt`
 
 Upload the single `.tex` file as the editable source. It contains the complete bibliography and compiles with pdfLaTeX alone. Keep the local `.bib` and `.bst` files out of the upload. The journal also requests the compiled PDF. [Submission portal](https://www.editorialmanager.com/rntb/) · [Journal instructions](https://link.springer.com/journal/40993/submission-guidelines)
@@ -21,5 +23,5 @@ Copy the abstract, main text, and citation commands verbatim from the working dr
 To rebuild the submission PDF, run the following command from the repository root. [Build instructions](../../Environment.md#manuscript-builds)
 
 ```powershell
-./scripts/build.ps1 -Source 'Submission/Research-in-Number-Theory/nagell-exceptional-units.tex' -OutputDirectory 'build/nagell-rnt' -UpdatePdf
+./scripts/build.ps1 -Source 'Submission/exceptional-units-in-cubic-fields-and-fields-of-unit-rank-two/exceptional-units-in-cubic-fields-and-fields-of-unit-rank-two.tex' -UpdatePdf
 ```
